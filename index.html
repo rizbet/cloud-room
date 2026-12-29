@@ -30,7 +30,7 @@ dialog{padding:22px;width:min(420px,92vw);color:inherit;max-height:92dvh}dialog:
 #tools{top:46%}
 #scene{top:var(--head)}
 #world .plot{pointer-events:all;cursor:pointer}
-.plot:hover{filter:brightness(1.08)}
+.plot:hover,.plot:focus-visible{filter:brightness(1.08)}
 #cursors{pointer-events:none}
 #toast{z-index:15}
 #tabs strong{padding:5px 9px;font-size:16px}
@@ -47,7 +47,7 @@ dialog{padding:22px;width:min(420px,92vw);color:inherit;max-height:92dvh}dialog:
 #preview{text-align:center;background:#d9eff5;border-radius:19px}.msg{position:sticky;bottom:0;padding:8px;background:#fff0b7;border-radius:14px;text-align:center;pointer-events:none}
 #avatar,#sound{font-size:21px}#app #sound{color:#7d5942}
 #app .pill{gap:5px}.row{gap:8px}
-@media(max-width:1190px){
+@media(max-width:1250px){
 main{--head:137px}#nav{top:76px;left:50%}header{padding:12px 2%}#nav button{padding:6px 14px}
 }
 @media(max-width:780px){
@@ -70,7 +70,7 @@ main{--head:111px}
 main{--head:0px}#app header{padding:5px 7px}#app header .round{height:33px;min-height:33px;width:33px}#app header .pill{font-size:13px;min-height:34px}#nav{top:53px;left:auto;right:5px;translate:none;flex-direction:column}#nav button{font-size:13px;padding:6px 8px}#tools{top:50px}#hint{font-size:12px;top:42px}#cook{bottom:var(--dock);left:75%;font-size:13px}#scene{top:5px}#app #toast{top:20px}
 }
 #modal{overscroll-behavior:contain}#modal .msg{font-size:14px;line-height:1.3}#nav button small:empty{display:none}
-@media(min-width:1191px){#nav{left:45%}}@media(max-width:420px){#nav button{gap:2px;padding-inline:6px}#app header .pill{gap:2px}.row{gap:3px}}
+@media(min-width:1251px){#nav{left:45%}}@media(max-width:420px){#nav button{gap:2px;padding-inline:6px}#app header .pill{gap:2px}.row{gap:3px}}
 </style></head><body><main id="app"><svg id="clouds" viewBox="0 0 1500 900" preserveAspectRatio="xMidYMid slice"></svg>
 <header><div id="brand"><svg id="logo" viewBox="0 0 80 70" stroke="#814e39" stroke-width="3" stroke-linejoin="round"></svg><div><h1>云朵小屋</h1><div id="state">我的小屋</div></div></div>
 <div class="row"><button id="avatar" class="pill round" title="我的小人">🧑🏻</button><button id="sound" class="pill round" title="声音设置">♫</button><button class="pill round" id="info" title="玩法说明" data-i="help"></button><button class="pill round" id="snap" title="拍照" data-i="camera"></button><button class="pill" id="bag">仓库</button><button class="pill primary" id="invite" data-i="people">一起玩</button></div></header><nav id="nav" aria-label="切换场景"></nav>
@@ -152,14 +152,14 @@ let ground=box(0,0,-31,490,490,31,'#ad7445',5)+plane(-245,-245,0,R(0,0,490,490,f
 let fence=rep(2,j=>G(`scale(${j?-1:1} 1)`,front(-248,-230,30,R(0,0,482,14,'#ffedcb')+R(0,-24,482,13,milk))+rep(11,i=>at(i*46-234,-229,0,R(-7,-69,14,71,milk,5)))))
 let cherry=R(-10,-100,20,102,wood)+E(-23,-97,42,42,'#f2a1a4')+E(26,-99,39,40,'#ffb7be')+E(0,-137,43,40,'#ffc6c2')+rep(11,i=>flower((i*31)%88-44,-87-(i*47)%71,.86))
 let barn=box(0,0,0,119,87,94,'#dc7859')+front(-60,44,88,R(23,18,74,69,'#af6047')+line('M23 18L97 87M97 18L23 87M60 18V87',milk,6))+box(0,0,90,136,105,14,'#984d42')+box(0,0,104,107,80,17,'#b25245')+box(0,0,121,80,58,15,'#db6c52')+box(0,0,136,52,36,12,'#fc9974')
-let back=at(-152,-151,0,farm?barn:cherry)+at(-122,163,0,farm?tree(milk):T(0,0,cherry,.8))+at(191,-145,0,farm?tree(gold):cherry)
+let back=at(-152,-151,0,farm?barn:cherry)+at(-156,191,0,flower(0,0,1.3)+flower(26,7,1,rose)+flower(-21,-9,1,rose))+at(191,-145,0,farm?tree(gold):cherry)
 let beds=rep(6,i=>{
 let n=i+(farm?6:0),p=home.plots[n],left=p?until(p)-now():0,ripe=p&&left<=0,big=p&&left<minutes[p[0]]*30000
 let tile=box(0,0,0,114,103,11,'#c48451')+plane(-52,-46,12,R(0,0,104,92,'#925832',6)+rep(4,j=>line(`M6 ${11+j*21}H98`,'#ad7048',11)))
 let plant=p?rep(3,j=>T((j-1)*42,j===1?-32:-11,leaves(0,0,big?1.13:.54)+(big?label(0,-2,glyph[p[0]],ink,ripe?34:18):'')))+R(-55,-89,110,29,ripe?'#fff2ac':milk,13)+label(0,-68,ripe?'收获 ×2':duration(left)):E(0,-12,19,14,'#ffefcd')+line('M-8 -12H8M0 -19V-5',ink,3)
-return at(-76+123*(i%3),-23+124*Math.floor(i/3),0,G('',tile+plant,`data-plot="${n}" class="plot"`))
+return at(-76+123*(i%3),-23+124*Math.floor(i/3),0,G('',tile+plant,`data-plot="${n}" role="button" tabindex="0" aria-label="第${i+1}块地，${p?foods[p[0]]+duration(left):'播种'+foods[seed]}" class="plot"`))
 })
-let stock=farm?rep(2,i=>at(14+i*102,-160,0,G('',E(0,0,39,15,'#73513433',no)+label(0,-5,i?'🐄':'🐓',ink,68)+R(-47,-103,94,27,milk,12)+label(0,-83,home.animals[i]<=now()?(i?'取牛奶':'捡鸡蛋'):duration(home.animals[i]-now()),ink,16),`data-animal="${i}" class="plot"`))):at(-31,-155,0,pot(0,0,1.6,milk))+at(53,-151,0,pot(0,0,1.3,rose))+at(-166,18,0,pot(0,0,1.36,milk))
+let stock=farm?rep(2,i=>at(14+i*102,-160,0,G('',E(0,0,39,15,'#73513433',no)+label(0,-5,i?'🐄':'🐓',ink,68)+R(-47,-103,94,27,milk,12)+label(0,-83,home.animals[i]<=now()?(i?'取牛奶':'捡鸡蛋'):duration(home.animals[i]-now()),ink,16),`data-animal="${i}" role="button" tabindex="0" aria-label="${i?'取牛奶':'捡鸡蛋'}" class="plot"`))):at(-31,-155,0,pot(0,0,1.6,milk))+at(53,-151,0,pot(0,0,1.3,rose))+at(-166,18,0,pot(0,0,1.36,milk))
 return T(500,471,ground+fence+back+stock+beds)
 }
 
@@ -288,10 +288,20 @@ return `<button class="card" data-n="${i}"><svg ${svgattrs} viewBox="${-v*.695} 
 $('list').querySelectorAll('button').forEach(b=>b.onclick=()=>{let i=+b.dataset.n;if(tab===5)change(i<6?'wall':'floor',i%6);else add(i)})
 }
 $('list').onwheel=e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){$('list').scrollLeft+=e.deltaY;e.preventDefault()}}
+function tendField(e){
+let field=e.target.closest('[data-plot]'),animal=e.target.closest('[data-animal]')
+if(!field&&!animal)return
+e.preventDefault()
+let index=field?field.dataset.plot:animal.dataset.animal
+if(field)plot(+index);else collect(+index)
+if(!e.detail)$('world').querySelector('[data-'+(field?'plot':'animal')+'="'+index+'"]')?.focus({preventScroll:true})
+}
+$('world').onclick=tendField
+$('world').onkeydown=e=>{if(e.key==='Enter'||e.key===' ')tendField(e)}
 function coords(e){let p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('stage').getScreenCTM().inverse());return [p.x,p.y]}
 $('scene').onpointerdown=e=>{
 if(drag||e.button!==0)return
-let field=e.target.closest('[data-plot]'),animal=e.target.closest('[data-animal]');if(field)return plot(+field.dataset.plot);if(animal)return collect(+animal.dataset.animal)
+let field=e.target.closest('[data-plot]'),animal=e.target.closest('[data-animal]');if(field||animal)return
 let id=e.target.closest('[data-id]')?.dataset.id||''
 if(id)effect(data[id].k)
 let [x,y]=coords(e)
@@ -354,7 +364,7 @@ if($('modal').open&&$('bagview'))warehouse()
 if($('modal').open&&$('menuview'))menu()
 }
 function visit(n){
-loc=n;data=home.rooms[n]||{};resetPlayer();me.x=loc<3?163:-192;me.y=loc<3?18:71
+loc=n;data=home.rooms[n]||{};resetPlayer();me.x=loc<3?163:-128;me.y=loc<3?18:165
 tab=loc<3&&(data.wall<0||data.floor<0)?5:0;mode=data.wall<0?'wall':'floor'
 $('list').scrollLeft=0;$('app').classList.remove('fold');$('modal').close();catalog();render();session?.move();score()
 }
@@ -389,7 +399,7 @@ let ripe=home.plots.slice((loc-3)*6,(loc-2)*6).filter(p=>p&&until(p)<=now()).len
 $('tabs').innerHTML=`<strong>${loc===3?'花园菜圃':'农场田地'}</strong><small>${ripe?'有 '+ripe+' 株成熟，点击收获':'选种后点空地播种 · 离线生长'}</small><button id="fold">${icon('down')}</button>`
 $('fold').onclick=()=>$('app').classList.toggle('fold')
 $('list').innerHTML=foods.map((name,i)=>i<6||loc===4?`<button class="card ${seed===i?'on':''}" data-seed="${i}"><span class="food">${glyph[i]}</span>${name}<small>${i<6?duration(minutes[i]*60000):home.animals[i-6]<=now()?'点击领取':duration(home.animals[i-6]-now())}</small></button>`:'').join('')
-$('list').querySelectorAll('button').forEach(b=>b.onclick=()=>{let i=+b.dataset.seed;if(i>=6)return collect(i-6);seed=i;effect('leaf');fieldCatalog();toast('点一块空地种下'+foods[i])})
+$('list').querySelectorAll('button').forEach(b=>b.onclick=()=>{let i=+b.dataset.seed;if(i>=6)return collect(i-6);seed=i;effect('leaf');$('world').innerHTML=farmArt();fieldCatalog();toast('点一块空地种下'+foods[i])})
 }
 function houseCatalog(){
 let n=data[mode],names=mode==='wall'?['奶油','蜜桃','薄荷','晴空','香芋','杏子']:['原木','枫木','白橡','胡桃','浅灰','蜂蜜']
@@ -596,7 +606,7 @@ if(a.v>known||done){
 if(a.v>known){known=a.v;s.base=a.d;delta=a.time-lastHost}
 home=JSON.parse(JSON.stringify(s.base))
 for(let p of pending)act(home,p.cmd,now())
-if(first){loc=a.loc;data=home.rooms[loc]||{};me.x=loc>2?-190:a.x>100?-140:160;me.y=loc>2?-53:70;score();tab=loc<3&&(data.wall<0||data.floor<0)?5:0;catalog();send('here')}
+if(first){loc=a.loc;data=home.rooms[loc]||{};me.x=loc>2?-169:a.x>100?-140:160;me.y=loc>2?-55:70;score();tab=loc<3&&(data.wall<0||data.floor<0)?5:0;catalog();send('here')}
 render()
 }
 }
@@ -648,5 +658,5 @@ function invitation(){let c=location.hash.slice(1).toUpperCase();if(validCode(c)
 window.addEventListener('hashchange',invitation)
 invitation()
 
-catalog();render();setZoom(1);setInterval(()=>{if(loc>2&&!drag){$('world').innerHTML=farmArt();fieldCatalog()}},10000)
+catalog();render();setZoom(1);setInterval(()=>{if(loc>2&&!drag){let focused=document.activeElement?.closest?.(".plot"),n=focused?.dataset?.plot,an=focused?.dataset?.animal;$('world').innerHTML=farmArt();fieldCatalog();if(focused)document.querySelector(n!=null?"[data-plot=\""+n+"\"]":"[data-animal=\""+an+"\"]")?.focus({preventScroll:true})}},10000)
 </script></body></html>
