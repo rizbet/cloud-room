@@ -108,11 +108,43 @@ main{--head:0px}#app header{padding:5px 7px}#app header .round{height:33px;min-h
 .spin{animation:spin 9s linear infinite}.knife{animation:chop .18s ease-out}.steam{animation:steam 1s infinite}.flame{animation:bob .22s infinite}
 @media(max-width:440px){#modal:has(#kitchenPlay),#modal:has(#fitting){padding:15px}.parts button,#steps b{font-size:13px;padding-inline:4px}.parts{gap:5px}#tabs small{font-size:11px}.styleRow button.swatch{flex-basis:min(8vw,32px)}}
 @media(prefers-reduced-motion:reduce){.sway,.blinker,.walking .leg,.walking .arm,.tail,.peck,.spin,.knife,.steam,.flame{animation:none}}
+
+#board{position:absolute;bottom:calc(var(--dock) + 9px);left:50%;translate:-50% 0;background:#fff6da;color:#784533;box-shadow:0 4px 0 #b77b52,0 8px 16px #52342226;border:2px solid white;border-radius:22px;padding:8px 17px;white-space:nowrap}
+.editing #board{display:none}
+#modal:has(#pinwall){width:min(555px,94vw)}
+#notetext{font:inherit;line-height:1.5;width:100%;min-height:86px;margin-top:8px;border:1px solid #73523527;border-radius:11px;color:#674634;resize:vertical;padding:12px}
+#inks{display:flex;gap:8px;align-items:center}#inks button[type=button]{height:30px;width:30px;border-radius:50%;border:2px solid #70432621}
+#inks button[aria-pressed=true]{outline:2px solid #975c48;outline-offset:1px}
+#inks .primary{margin-left:auto;width:auto}
+#pinwall{background:#bf8760;border:6px solid #d99c6e;box-shadow:inset 0 3px 7px #77422544;border-radius:14px;padding:15px 11px;display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:12px;color:#fff9e9;align-items:start}
+#pinwall article{min-width:0;padding:18px 10px 10px;position:relative;color:#653d30;box-shadow:0 4px 6px #5b371f40;transform:rotate(-1deg);overflow-wrap:anywhere;white-space:pre-wrap;font-size:15px;line-height:1.5;user-select:text}
+#pinwall article:nth-child(even){transform:rotate(1.3deg)}
+#pinwall article:before{content:'';position:absolute;top:4px;left:48%;width:9px;height:9px;background:radial-gradient(circle at 28% 25%,#fff3dd,#f87760 32%,#bc493a);box-shadow:1px 2px 2px #523a2544;border-radius:50%}
+#pinwall small{color:#714735;opacity:.8;margin-top:8px}
+#modal:has(#kitchenPlay){width:min(618px,96vw);padding:18px}
+#bench{max-height:51dvh;cursor:grab;-webkit-touch-callout:none}
+#bench.working{cursor:grabbing}
+#cookHint{margin-top:10px}#guide{min-height:24px}
+#objects .obj:not(.pick){stroke:#804933;stroke-width:1.9px}
+#world{stroke-width:1.75px}#stage{filter:drop-shadow(0 23px 15px #35496833)}
+#mirror{background:radial-gradient(ellipse at 42% 24%,#fffdf0,#f6dcbf 75%)}
+#mirror svg{max-height:min(26vh,240px)}
+#fitting{grid-template-columns:48% 48%}
+@keyframes nod{0%,100%{transform:rotate(-1deg)}40%{transform:rotate(2deg) translateY(1px)}}
+.nod{transform-origin:0 -67px;animation:nod 3s infinite ease-in-out}
+@media(max-width:700px){#board{bottom:calc(var(--dock) + 8px);font-size:14px;padding:6px 12px}#modal:has(#kitchenPlay){padding:13px}#guide{font-size:14px}#inks button[type=button]{width:24px;height:24px}#pinwall{padding:9px;gap:8px}#pinwall article{font-size:13px}}
+@media(max-height:490px){#steps,#cookHint{display:none}#guide{margin:0}#modal:has(#kitchenPlay){padding:8px 16px}#bench{max-height:52dvh}#stylePick .parts{margin:3px}#stylePick button{min-height:22px;padding:4px}}
+@media(prefers-reduced-motion:reduce){.nod{animation:none}}
+
+.wing{transform-origin:0 -27px;animation:flurry 4s infinite}
+@keyframes flurry{0%,65%,73%,82%,100%{transform:rotate(0)}69%,78%{transform:rotate(34deg)}}
+@media(prefers-reduced-motion:reduce){.wing{animation:none}}
+@media(max-width:440px){#modal:has(#fitting) .parts{gap:4px}#looks button{font-size:12px}#modal:has(#fitting){padding:12px}}
 </style></head><body><main id="app"><svg id="clouds" viewBox="0 0 1500 900" preserveAspectRatio="xMidYMid slice"></svg>
 <header><div id="brand"><svg id="logo" viewBox="0 0 80 70" stroke="#814e39" stroke-width="3" stroke-linejoin="round"></svg><div><h1>云朵小屋</h1><div id="state">我的小屋</div></div></div>
 <div class="row"><button id="avatar" class="pill round" title="我的小人">🧑🏻</button><button id="sound" class="pill round" title="声音设置">♫</button><button class="pill round" id="info" title="玩法说明" data-i="help"></button><button class="pill round" id="snap" title="拍照" data-i="camera"></button><button class="pill" id="bag">仓库</button><button class="pill primary" id="invite" data-i="people">一起玩</button></div></header><nav id="nav" aria-label="切换场景"></nav>
 <div id="scene"><svg id="stage" viewBox="0 0 1000 740" stroke="#83513d" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6" aria-label="可拖动家具的房间"><g id="world"></g><g id="objects"></g><g id="cursors" pointer-events="none"></g></svg></div>
-<div id="hint"></div><button id="cook">🍳 做饭</button><div id="tools"><button title="撤销" id="undo" data-i="undo"></button><button title="重做" id="redo" data-i="redo"></button><hr><button title="切换昼夜" id="night" data-i="moon"></button><button title="放大" id="plus" data-i="plus"></button><button title="缩小" id="minus" data-i="minus"></button></div>
+<div id="hint"></div><button id="board" hidden>✎ 留言板</button><button id="cook">🍳 做饭</button><div id="tools"><button title="撤销" id="undo" data-i="undo"></button><button title="重做" id="redo" data-i="redo"></button><hr><button title="切换昼夜" id="night" data-i="moon"></button><button title="放大" id="plus" data-i="plus"></button><button title="缩小" id="minus" data-i="minus"></button></div>
 <div id="edit" hidden><label id="what"></label><button id="flip" data-i="flip">转向</button><button id="paint" data-i="paint">换色</button><button id="clone" data-i="copy">复制</button><button id="take" data-i="box">收起</button><button id="done" data-i="check" style="background:#d9edce"></button><div id="palette" hidden></div></div>
 <section class="panel"><div class="tabs" id="tabs"></div><div id="list"></div></section><div id="toast" role="status" hidden></div>
 <dialog id="modal"><div class="heading"><h2 id="title"></h2><button id="close" class="iconbtn" data-i="x" title="关闭"></button></div><div id="contents"></div></dialog></main><script>
@@ -159,10 +191,11 @@ return (f>=0?T(500,471,base):blueprint())+(w<0?"":wallart+rep(2,i=>T(i?924:76,24
 
 const isMat=k=>k===3||k===16||k===31||k===44
 function draw(data,selected){
-return Object.entries(data).filter(([id,v])=>v&&typeof v==='object').sort(([,a],[,b])=>((isMat(b.k)-isMat(a.k))*2000)||a.x+a.y-b.x-b.y||b.k-a.k).map(([id,{x,y,m,k,c}])=>{
+let svg=Object.entries(data).filter(([id,v])=>v&&typeof v==='object').sort(([,a],[,b])=>((isMat(b.k)-isMat(a.k))*2000)||a.x+a.y-b.x-b.y||b.k-a.k).map(([id,{x,y,m,k,c}])=>{
 let size=ratio(),[px,py]=pt(x*size,y*size),def=items[k],pick=id===selected
-return G(`translate(${500+px} ${471+py}) scale(${m?-size:size} ${size})`,(isMat(k)?'':E(0,3,def[4]*.34,Math.min(29,def[6]*.32),'#873e26',no+' opacity=".17"'))+(pick?plane(0,0,0,R(-def[5]/2-5,-def[6]/2-5,def[5]+10,def[6]+10,'#ffffff55',8,'stroke="white" stroke-width="5" stroke-dasharray="9 6"')):'')+T(0,k===8&&Object.values(data).some(a=>a?.k===12&&Math.hypot(x-a.x,y-a.y)<22)?-18:0,def[3](c)+(k===23&&loc===2?tableFood(id):"")),`data-id="${id}" class="obj${pick?' pick':''}"`)
+return G(`translate(${500+px} ${471+py}) scale(${m?-size:size} ${size})`,(isMat(k)?'':G('translate(11 5) skewX(22)',E(0,2,def[4]*.44,Math.min(37,def[6]*.51),'#5d384914',no)+E(-3,1,def[4]*.36,Math.min(31,def[6]*.39),'#4d313124',no)+E(-7,-1,def[4]*.29,Math.min(23,def[6]*.26),'#49293728',no)))+(pick?plane(0,0,0,R(-def[5]/2-5,-def[6]/2-5,def[5]+10,def[6]+10,'#ffffff55',8,'stroke="white" stroke-width="5" stroke-dasharray="9 6"')):'')+T(0,k===8&&Object.values(data).some(a=>a?.k===12&&Math.hypot(x-a.x,y-a.y)<22)?-18:0,def[3](c)+(k===23&&loc===2?tableFood(id):"")),`data-id="${id}" class="obj${pick?' pick':''}"`)
 }).join('')
+return lightArt(svg,'object')
 }
 const svgattrs='xmlns="http://www.w3.org/2000/svg" stroke="#83513d" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"'
 
@@ -189,11 +222,11 @@ let plant=p?rep(3,j=>T((j-1)*42,j===1?-32:-11,leaves(0,0,big?1.13:.54)+(big?labe
 return at(-76+123*(i%3),-23+124*Math.floor(i/3),0,G('',tile+plant,`data-plot="${n}" role="button" tabindex="0" aria-label="第${i+1}块地，${p?foods[p[0]]+duration(left):'播种'+foods[seed]}" class="plot"`))
 })
 let stock=farm?livestock():at(-31,-155,0,pot(0,0,1.6,milk))+at(53,-151,0,pot(0,0,1.3,rose))+at(-166,18,0,pot(0,0,1.36,milk))
-return T(500,471,ground+fence+back+stock+beds)
+return lightArt(T(500,471,ground+fence+back+stock+beds),'yard')
 }
 
 
-const ratio=()=>loc===0?490/720:1
+const ratio=()=>loc===0?490/920:1
 function roundTable(c){
 return rep(4,i=>box(i%2?56:-56,i<2?-31:31,0,12,12,68,shade(c,-17),2))+box(0,0,62,152,98,12,c,6)+plane(0,0,74,R(-74,-16,148,32,'#f8e8cb',2)+rep(3,j=>E(46*(j-1),0,21,21,'#f5c693','stroke-width="1.5"')))
 }
@@ -262,20 +295,88 @@ const collections=[
 [46,47,48,49],[50,51,52,53]]
 
 
+const papers=['#ffebac','#ffced0','#c5ecd7','#c8e4fd']
+function pinboard(c){
+return rep(2,i=>box(60-i*120,0,0,10,21,137,shade(c,-18)))+box(0,0,43,176,14,122,c)+front(-84,8,160,R(0,0,168,108,'#c38b60')+rep(6,i=>T(29+i%3*53,26+Math.floor(i/3)*51,G(`rotate(${i%2?6:-7})`,R(-19,-18,38,40,papers[i%4],1,no)+E(0,-14,3,3,rose)+line('M-13 -3h23M-13 5h17M-13 13h21','#a5665477',2)))))+box(0,13,40,183,23,9,c)
+}
+function firePlace(c){
+return box(0,0,0,192,76,12,wood)+box(0,0,11,170,60,105,c)+front(-79,32,111,R(10,10,138,88,shade(c,-35),8)+R(22,22,114,73,'#52424c',18)+rep(4,j=>T(48+j*20,84,G('',P('M-14 0Q-25 -12 0 -54Q0 -37 10 -23Q22 -8 10 0Z','#ff9052')+E(0,-10,8,11,'#ffe599',no),'class="flame"')))+R(25,83,110,9,wood,5))+box(0,0,115,192,75,14,wood)+at(-44,0,129,pot(0,0,.82,milk))+at(48,0,129,R(-19,-31,38,32,gold,12)+E(0,-17,12,12,milk)+line('M0 -25V-17L7 -13',ink))
+}
+function gameBox(c){
+return box(0,0,0,90,79,92,c)+box(0,-12,89,90,49,95,c)+front(-41,14,178,R(0,0,82,79,'#514265')+R(6,7,70,62,'#8794d2')+rep(3,j=>R(13+j*20,22+9*(j%2),12,10,[rose,milk,gold][j]))+P('M30 57L41 40L51 57Z',milk))+box(0,-9,184,99,54,11,gold)+at(-23,29,95,R(-2,-19,4,20,ink)+E(0,-22,8,8,rose))+box(23,24,92,16,16,6,blue)+front(-22,40,72,R(0,0,44,23,ink)+R(8,9,28,5,milk))
+}
+function recordPlayer(c){return box(0,0,0,97,73,34,c)+front(-42,37,30,R(2,4,55,14,ink)+rep(2,i=>E(66+11*i,11,4,4,milk)))+plane(-48,-36,35,R(0,0,96,72,shade(c,21))+E(39,36,32,32,'#4e4558')+E(39,36,25,25,'none','stroke="#998e9a"')+E(39,36,11,11,gold)+E(83,12,7,7,milk)+line('M83 12V43L64 51',ink,4))}
+function guitar(c){return G('rotate(10)',E(-15,-23,29,29,c)+E(-15,-60,21,20,c)+R(-21,-136,12,89,ink,2)+R(-25,-150,20,31,wood)+E(-15,-44,11,11,'#50394a')+R(-31,-20,33,5,ink)+rep(3,i=>line(`M${i*3-18} -133v116`,milk,1)))}
+function beanTable(c){return legs(147,90,47,wood)+box(0,0,42,168,113,11,c)+plane(-70,-44,54,rep(8,j=>rep(6,h=>R(j*13,14*h,13,14,(h+j)%2?milk:wood,0,no))))+rep(6,j=>at(-59+j*16,j%2?30:-28,54,E(0,-3,7,4,j%2?ink:milk)+E(0,-12,5,7,j%2?ink:milk)))}
+function movie(c){return box(0,0,0,17,21,140,ink)+box(0,0,0,122,45,9,c)+box(0,0,57,226,8,131,c)+front(-106,5,182,R(0,0,212,119,'#243761')+E(151,30,18,18,'#fff2bd',no)+rep(27,i=>E(7+i*67%198,8+i*19%62,1,1,milk,no))+P('M1 91L60 43L105 85L145 57L211 94V118H1Z','#677b9f',no)+P('M1 99Q73 63 127 91L211 82V118H1Z','#3e586d',no))}
+function teaSet(c){return E(0,-3,56,18,wood)+E(0,-7,54,17,milk)+T(-11,-8,kettle(c),.85)+rep(2,j=>T(j?28:7,j?-9:1,R(-9,-14,18,15,c,6)+E(0,-14,9,4,'#a56943')))}
+function donut(c){return E(0,-4,66,26,shade(c,-20))+E(0,-16,66,26,c)+E(0,-17,45,18,milk)+T(0,-17,cat('#e3a678'),.66)}
+function bookshelf(c){return box(0,0,0,180,52,78,c)+front(-83,27,70,rep(4,i=>T(i*42,0,R(0,0,40,62,shade(c,-40))+rep(4,j=>R(j*9+2,7+j%2*9,9,54-j%2*9,[milk,sage,gold,blue,rose][(j+i)%5])))))+box(0,0,78,188,57,7,wood)}
+function pendant(c){return E(0,0,37,14,wood)+R(-5,-165,10,165,ink)+line('M0 -165Q0 -200 55 -188Q80 -186 80 -157',ink,9)+T(80,-155,P('M-43 37Q-42 -2 0 -1Q41 0 43 37Z',c)+E(0,37,43,12,milk)+E(0,37,13,10,gold)+E(0,55,57,46,'#ffdf7750',no))}
+function bonsai(c){return box(0,0,0,86,50,22,c)+line('M0 -21Q-48 -50 7 -74Q39 -96 -13 -118M0 -75L-31 -98M-14 -43L23 -65',ink,10)+rep(4,i=>E([-15,-39,25,10][i],[-121,-92,-65,-96][i],35,16,['#69a983','#77ae69','#88bf72','#87b769'][i]))}
+items.push(['软木留言板',0,wood,pinboard,226,181,39],['壁炉',0,'#d88365',firePlace,261,192,76],['街机',0,'#f49087',gameBox,217,98,82],['黑胶唱机',2,wood,recordPlayer,154,97,73],['木吉他',2,'#e5a159',guitar,139,63,45],['棋桌',0,'#90b396',beanTable,241,168,113],['星夜幕布',0,'#8c7165',movie,263,226,45],['下午茶',2,'#83b9bb',teaSet,141,106,71],['猫咪软窝',2,'#e39a79',donut,158,107,85],['漫画书架',0,wood,bookshelf,227,188,57],['弧形灯',1,'#eda779',pendant,241,131,61],['迎客松',3,blue,bonsai,152,88,62])
+thumbOffsets.push(80,74,97,17,72,32,94,23,28,45,94,65)
+thumbSizes.push(251,291,282,134,176,187,315,93,109,203,241,181)
+collections[0].unshift(58,59,60,61,62,63,64,65,66,67,68,69)
+function refreshBoard(){
+let wall=$('pinwall')
+wall.innerHTML=''
+let notes=home.notes||[]
+if(!notes.length){wall.textContent='还没有便签，留下第一句话吧。';return}
+for(let [id,author,body,color,time] of notes){
+let node=document.createElement('article'),msg=document.createElement('div'),stamp=document.createElement('small')
+node.style.background=papers[color];msg.textContent=body;stamp.textContent=author+' · '+new Date(time).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})
+node.append(msg,stamp);wall.append(node)
+}
+}
+function board(){
+let color=0
+modal('客厅留言板',`<form id="noteform"><textarea maxlength="64" id="notetext" aria-label="留言内容" placeholder="给下一个回家的人留句话…" required></textarea><div id="inks">${papers.map((c,i)=>`<button type="button" style="background:${c}" aria-label="${['杏黄','蜜桃','薄荷','云蓝'][i]}便签" aria-pressed="${i===0}"></button>`).join('')}<button class="primary pill" type="submit">贴上便签</button></div></form><small>${session?'所有持码者都能阅读，留言会保存在这间小屋。':'单人留言保存在本机，创建共享房间时会一并复制。'}保留最近 18 张。</small><div id="pinwall"></div>`)
+function choosePaper(i){color=i;$('notetext').style.background=papers[i];$('inks').querySelectorAll('[type="button"]').forEach((b,j)=>{b.setAttribute('aria-pressed',String(j===i));b.onclick=()=>choosePaper(j)})}
+choosePaper(0);refreshBoard()
+$('noteform').onsubmit=e=>{e.preventDefault();let body=$('notetext').value.trim();if(!body)return
+if(issue({op:'note',note:[uid(),clean(me.name),body,color,Math.round(now())]},'便签已贴好')){$('notetext').value='';effect('leaf');refreshBoard()}}
+}
+
+
+function lightArt(svg,scope){
+let colors=new Map(),defs=''
+let body=svg.replace(/<(ellipse|rect|path)\b[^>]*?fill="(#[a-f\d]{6})"[^>]*>/gi,(tag,kind,c)=>{
+if(c===ink||tag.includes('opacity="0"'))return tag
+let key=c+(kind==='ellipse'?1:0),id=colors.get(key)
+if(!id){
+id=scope+'paint'+colors.size;colors.set(key,id)
+let round=kind==='ellipse',grad=round?'radialGradient':'linearGradient'
+defs+=`<${grad} id="${id}" ${round?'cx="32%" cy="23%" r="79%"':'x1=".22" y1="0" x2=".62" y2="1"'}><stop stop-color="${shade(c,round?23:14)}"/><stop offset=".48" stop-color="${c}"/><stop offset=".96" stop-color="${shade(c,round?-28:-14)}"/></${grad}>`
+}
+return tag.replace('fill="'+c+'"','fill="url(#'+id+')"')
+})
+return `<defs>${defs}</defs>`+body
+}
+function interior(w,f,dark,decor){
+let scene=room(w,f,dark,decor)
+let light=`<defs><linearGradient id="floorAO" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#613629" stop-opacity=".27"/><stop offset=".28" stop-color="#784533" stop-opacity="0"/><stop offset=".9" stop-color="#fff5bf" stop-opacity=".09"/></linearGradient><radialGradient id="cloudsun"><stop stop-color="#fff7ce" stop-opacity=".62"/><stop offset="1" stop-color="#fff5ce" stop-opacity="0"/></radialGradient></defs>`
+if(f>=0)scene+=T(500,471,plane(-245,-245,0,R(0,0,490,490,'url(#floorAO)',3,no)+G('translate(490 0) rotate(90)',R(0,0,490,490,'url(#floorAO)',3,no))+(w>=0&&(decor&1)?E(210,180,213,152,'url(#cloudsun)',no)+G('skewX(-14)',rep(4,j=>R(99+j%2*98,53+Math.floor(j/2)*145,90,133,dark?'#d7dcff35':'#fffbea50',6,no))):'')))
+return light+lightArt(scene,'wall')
+}
+
+function layoutOK(p){return Array.isArray(p)&&p.length===6&&p.every((n,i)=>Number.isInteger(n)&&Math.abs(n)<=(i%2?34:58))}
+function validNote(n){return Array.isArray(n)&&n.length===5&&typeof n[0]==='string'&&/^[a-f0-9]{16}$/.test(n[0])&&typeof n[1]==='string'&&n[1].length<=8&&typeof n[2]==='string'&&n[2].trim().length>0&&n[2].length<=64&&Number.isInteger(n[3])&&n[3]>=0&&n[3]<=3&&Number.isSafeInteger(n[4])&&n[4]>=0&&n[4]<1e13}
+
 const scenes=['客厅','卧室','厨房','花园','农场'],foods=['胡萝卜','番茄','玉米','南瓜','土豆','草莓','鸡蛋','牛奶'],glyph=['🥕','🍅','🌽','🎃','🥔','🍓','🥚','🥛'],minutes=[30,60,120,360,90,240,60,120],recipes=[['🍮','鲜奶布丁',[6,7]],['🍳','番茄炒蛋',[1,6]],['🍲','田园浓汤',[0,4,2]],['🥣','南瓜奶羹',[3,7]],['🍨','草莓冰淇淋',[5,7]],['🥗','双色沙拉',[0,1]],['🥞','玉米饼',[2,6]],['🥔','香烤土豆',[4]]]
 const key='cloud-room-home-v3',blank=()=>({wall:-1,floor:-1,decor:0}),init=()=>({night:0,rooms:[blank(),blank(),blank(),blank(),blank()],served:[null,null,null],plots:Array(12).fill(null),pantry:Array(16).fill(0),animals:[0,0]})
 const int=(n,a,b)=>Number.isInteger(n)&&n>=a&&n<=b,isID=id=>/^[ab][a-f0-9]{1,16}$/.test(id)
 function validEdit(id,v){
 if(id==='wall'||id==='floor')return int(v,-1,5)
 if(id==='decor')return int(v,0,15)
-return isID(id)&&(v===null||(v&&Object.keys(v).length===5&&int(v.k,0,items.length-1)&&int(v.m,0,1)&&int(v.x,-360,360)&&int(v.y,-360,360)&&typeof v.c==='string'&&/^#[0-9a-f]{6}$/i.test(v.c)))
+return isID(id)&&(v===null||(v&&Object.keys(v).length===5&&int(v.k,0,items.length-1)&&int(v.m,0,1)&&int(v.x,-460,460)&&int(v.y,-460,460)&&typeof v.c==='string'&&/^#[0-9a-f]{6}$/i.test(v.c)))
 }
 const vector=(a,n,fn)=>Array.isArray(a)&&a.length===n&&a.every(fn),stamp=t=>int(t,0,9999999999999)
-function validRoom(d){return d&&Object.keys(d).length===6&&vector(d.served,3,a=>a===null||Array.isArray(a)&&a.length===4&&int(a[0],0,7)&&int(a[1],0,2)&&int(a[2],0,2)&&int(a[3],0,5))&&(!d.served.some(Boolean)||tableID(d))&&int(d.night,0,1)&&vector(d.rooms,5,(v,i)=>v&&Object.keys(v).length<=limit(i)+3&&['wall','floor','decor'].every(k=>validEdit(k,v[k]))&&Object.entries(v).every(([i,o])=>o!==null&&validEdit(i,o)))&&vector(d.plots,12,v=>v===null||Array.isArray(v)&&v.length===2&&int(v[0],0,5)&&stamp(v[1]))&&vector(d.pantry,16,n=>int(n,0,999999))&&vector(d.animals,2,stamp)}
+function validRoom(d){return d&&(Object.keys(d).length===6&&d.notes===undefined||Object.keys(d).length===7&&Array.isArray(d.notes)&&d.notes.length<=18&&d.notes.every(validNote))&&vector(d.served,3,a=>a===null||Array.isArray(a)&&(a.length===4||a.length===5&&layoutOK(a[4]))&&int(a[0],0,7)&&int(a[1],0,2)&&int(a[2],0,2)&&int(a[3],0,5))&&(!d.served.some(Boolean)||tableID(d))&&int(d.night,0,1)&&vector(d.rooms,5,(v,i)=>v&&Object.keys(v).length<=limit(i)+3&&['wall','floor','decor'].every(k=>validEdit(k,v[k]))&&Object.entries(v).every(([i,o])=>o!==null&&validEdit(i,o)))&&vector(d.plots,12,v=>v===null||Array.isArray(v)&&v.length===2&&int(v[0],0,5)&&stamp(v[1]))&&vector(d.pantry,16,n=>int(n,0,999999))&&vector(d.animals,2,stamp)}
 function readLocal(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}}
 function upgrade(d){if(d?.rooms?.length===3&&Array.isArray(d.rooms)&&d.served===undefined)return {...d,rooms:[...d.rooms,blank(),blank()],served:[null,null,null]};return d}
 function tableID(d){return Object.keys(d?.rooms?.[2]||{}).find(id=>d.rooms[2][id]?.k===23)}
-function limit(i){return i===0?90:i<3?60:16}
+function limit(i){return i===0?120:i<3?60:16}
 function getHome(){let d=upgrade(readLocal(key));return validRoom(d)?d:init()}
 const clothes=['#ef8e75','#85b3e3','#8fc987','#be98dd','#ffca56','#70c8c4'],hairstyles=['#573529','#a06440','#312e41','#f4bc78']
 const clean=s=>String(s||'').replace(/[^\u4e00-\u9fffA-Za-z0-9_]/g,'').slice(0,8),clamp=(v,l,h)=>Math.max(l,Math.min(h,v))
@@ -290,7 +391,10 @@ function stoveReady(d){return Object.values(d.rooms[2]).some(o=>o?.k===20)}
 function act(d,a,t=Date.now()){
 if(!a||typeof a!=='object')return '操作无效'
 let {op,i,k,id,v,old}=a
-if(op==='edit'&&int(i,0,4)&&typeof id==='string'&&validEdit(id,v)){
+if(op==='note'&&validNote(a.note)){
+if(d.notes?.some(v=>v[0]===a.note[0]))return ''
+d.notes=[a.note,...(d.notes||[])].slice(0,18)
+}else if(op==='edit'&&int(i,0,4)&&typeof id==='string'&&validEdit(id,v)){
 let r=d.rooms[i]
 if(!same(r[id],old))return '好友已修改这件物品，请重新选择'
 if(isID(id)){
@@ -313,14 +417,14 @@ d.pantry[p[0]]+=2;d.plots[i]=null
 if(d.animals[i]>t)return '还没准备好'
 if(d.pantry[i+6]>=999999)return '仓库已满'
 d.animals[i]=t+minutes[i+6]*60000;d.pantry[6+i]++
-}else if(op==='serve'&&int(i,0,7)&&int(a.slot,0,2)&&int(a.plate,0,2)&&int(a.garnish,0,2)&&int(a.pos,0,5)){
+}else if(op==='serve'&&int(i,0,7)&&int(a.slot,0,2)&&int(a.plate,0,2)&&int(a.garnish,0,2)&&int(a.pos,0,5)&&(a.layout===undefined||layoutOK(a.layout))){
 if(!stoveReady(d))return '请先在厨房放置灶台'
 if(!tableID(d))return '请先在厨房放置餐桌'
 if(d.served[a.slot])return '这里已经放了菜，请另选位置'
 let needs=recipes[i][2]
 if(needs.some(k=>d.pantry[k]<1))return '仓库食材不足'
 for(let k of needs)d.pantry[k]--
-d.served[a.slot]=[i,a.plate,a.garnish,a.pos]
+d.served[a.slot]=[i,a.plate,a.garnish,a.pos,...(a.layout?[a.layout]:[])]
 }else if((op==='dine'||op==='pack')&&int(i,0,2)){
 let meal=d.served[i]
 if(!meal||!same(old,meal))return '这份菜已经被取走了'
@@ -357,7 +461,7 @@ function modal(title,html){$('title').textContent=title;$('contents').innerHTML=
 $('close').onclick=()=>$('modal').close()
 function choose(id){chosen=id;$('palette').hidden=true;render()}
 function fit(a){
-let it=items[a.k],w=(loc===0?355:240)-it[a.m?6:5]/2,h=(loc===0?355:240)-it[a.m?5:6]/2
+let it=items[a.k],w=(loc===0?455:240)-it[a.m?6:5]/2,h=(loc===0?455:240)-it[a.m?5:6]/2
 if(loc>=3){let x=clamp(a.x,-w,w),y=clamp(a.y,-h,h)
 if(x>-155&&y>-111&&y<180){if(x< -96)x=-Math.min(185,w);else y=y>38?Math.min(198,h):-Math.min(153,h)}
 return {...a,x:Math.round(x),y:Math.round(y)}}
@@ -420,7 +524,7 @@ $('scene').onpointerdown=e=>{
 if(drag||e.button!==0)return
 let field=e.target.closest('[data-plot]'),animal=e.target.closest('[data-animal]');if(field||animal)return
 let id=e.target.closest('[data-id]')?.dataset.id||''
-if(id)effect(data[id].k)
+if(id&&data[id])effect(data[id].k)
 let [x,y]=coords(e)
 drag={id,point:e.pointerId,x,y,old:data[id],sx:e.clientX,sy:e.clientY,pan}
 $('scene').setPointerCapture(e.pointerId);choose(id)
@@ -435,7 +539,8 @@ let u=(x-a.x)/1.732/ratio(),v=(y-a.y)/.86/ratio()
 a.next=fit({...a.old,x:a.old.x+u+v,y:a.old.y-u+v})
 $('objects').innerHTML=draw({...data,[a.id]:a.next},a.id)
 }
-$('scene').onpointerup=e=>{let a=drag;if(!a||e.pointerId!==a.point)return;drag=null;if(!a.id&&Math.hypot(e.clientX-a.sx,e.clientY-a.sy)<8){let u=(a.x-500)/1.732,v=(a.y-471)/.86;if(Math.max(Math.abs(u+v),Math.abs(v-u))<245){me.x=Math.round(clamp(u+v,-214,214)/ratio());me.y=Math.round(clamp(v-u,-214,214)/ratio());people();session?.move();effect("step")}return}if(loc===2&&data[a.id]?.k===23&&home.served.some(Boolean)&&Math.hypot(e.clientX-a.sx,e.clientY-a.sy)<6){render();return menu()}if(a.next&&same(data[a.id],a.old))change(a.id,a.next);else render()}
+$('scene').onpointerup=e=>{let a=drag;if(!a||e.pointerId!==a.point)return;drag=null;if(!a.id&&Math.hypot(e.clientX-a.sx,e.clientY-a.sy)<8){let u=(a.x-500)/1.732,v=(a.y-471)/.86;if(Math.max(Math.abs(u+v),Math.abs(v-u))<245){me.x=Math.round(clamp(u+v,-214,214)/ratio());me.y=Math.round(clamp(v-u,-214,214)/ratio());people();session?.move();effect("step")}return}if(loc===0&&data[a.id]?.k===58&&Math.hypot(e.clientX-a.sx,e.clientY-a.sy)<6){render();return board()}
+if(loc===2&&data[a.id]?.k===23&&home.served.some(Boolean)&&Math.hypot(e.clientX-a.sx,e.clientY-a.sy)<6){render();return menu()}if(a.next&&same(data[a.id],a.old))change(a.id,a.next);else render()}
 $('scene').onpointercancel=()=>{drag=null;render()}
 document.onkeydown=e=>{
 if($('modal').open)return
@@ -454,28 +559,69 @@ pic.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg ${svgattrs}
 }
 
 
-const skins=['#ffe2c5','#ffe9db','#f3bc8a','#d99b70','#af724c','#865034'],tints=['#477199','#845441','#874766','#74af83','#df8066','#fff0cd','#47405c','#d2a4ef'],hues=['蜜桃','海蓝','森林','香芋','柠檬','薄荷'],lookMax={shape:2,face:3,skin:5,cut:4,hat:3,shirt:3,pants:3,shoe:3,trouser:7,sole:7,hair:3,color:5}
+const skins=['#ffe2c5','#ffe9db','#f3bc8a','#d99b70','#af724c','#865034'],tints=['#477199','#845441','#874766','#74af83','#df8066','#fff0cd','#47405c','#d2a4ef'],hues=['蜜桃','海蓝','森林','香芋','柠檬','薄荷'],lookMax={shape:2,face:3,skin:5,iris:3,bag:2,cut:5,hat:5,shirt:3,pants:3,shoe:3,trouser:7,sole:7,hair:3,color:5}
 function dress(o){
 let p={}
 for(let [k,n] of Object.entries(lookMax))p[k]=int(o?.[k],0,n)?o[k]:k==='sole'?1:0
 return p
 }
+
+let figureSerial=0
 function doll(p){
-let c=clothes[p.color],h=hairstyles[p.hair],skin=skins[p.skin],denim=tints[p.trouser],boot=tints[p.sole]
-let twin=rep(2,i=>G(i?'scale(-1 1)':'',E(31,-88,12,14,h)+P('M30 -87Q54 -72 35 -50Q28 -63 30 -87Z',h)+flower(32,-85,.72)))
-let back=[E(0,-78,34,34,h),twin+E(0,-78,34,34,h),R(-34,-105,68,67,h,26),E(0,-80,33,34,h)+E(0,-113,18,15,h),E(0,-82,34,32,h)][p.cut]
-let hair=[P('M-31 -73Q-34 -109 0 -110Q30 -109 32 -73Q16 -76 11 -88Q7 -78 -10 -77L-7 -85Q-19 -75 -31 -73',h),P('M-31 -73Q-32 -109 0 -110Q32 -109 31 -73L14 -80L6 -90L-5 -79L-22 -80Z',h),P('M-30 -66Q-38 -105 -5 -110Q35 -113 31 -68Q17 -76 6 -90Q-3 -75 -30 -66Z',h),P('M-31 -72Q-25 -114 3 -106Q32 -106 30 -72Q18 -73 5 -92Q-10 -76 -31 -72Z',h),rep(6,i=>E(-26+i*10.4,-90+Math.pow(i-2.5,2),10,12,h))][p.cut]
-let hat=[R(-35,-100,70,11,c,6)+P('M-30 -100Q-27 -128 0 -126Q28 -125 30 -100Z',c)+flower(16,-104,.93),'',E(0,-99,44,10,gold)+P('M-29 -100Q-26 -126 0 -125Q26 -126 29 -100Z','#ffe39a')+R(-28,-108,56,7,c)+flower(-20,-105,1),rep(2,i=>T(i?18:-18,-118,E(0,0,8,20,milk)+E(0,0,4,14,rose,no)))+R(-30,-107,60,9,milk,4)][p.hat]
-let eyes=rep(2,i=>T(i?11:-11,-69,p.face===1?line('M-5 1Q0 -6 5 1',ink,3):E(0,0,p.face===3?4:3,4.8,'#402d35',no)+E(1,-2,1.15,1.3,'white',no)))
-let face=rep(2,i=>E(i?30:-30,-64,5.5,7,skin))+(p.shape===2?R(-28,-97,56,52,skin,19):E(0,-72,p.shape===1?26:30,p.shape===1?28:26,skin))+G('',eyes,'class="blinker"')+E(-19,-61,5,3,rose,no)+E(19,-61,5,3,rose,no)+(p.face===2?E(-12,-69,10,9,'none')+E(12,-69,10,9,'none')+line('M-2 -70h4',ink):'')+(p.face===3?E(0,-59,3,3,rose):p.face===1?P('M-6 -61H6Q0 -49 -6 -61Z',rose):line('M-4 -60Q0 -55 4 -60',ink,2))
-let legs4=rep(2,i=>G('',T(i?9:-9,0,R(-6,-28,12,23,skin,5)+R(-8,-29,16,p.pants===1?13:21,denim,4)+(p.pants===2?R(-9,-16,18,9,denim,1):'')+([R(-8,-9,18,11,boot,5)+line('M-7 0H9',milk,2),R(-7,-14,15,14,boot)+R(-7,-8,19,10,boot,4),R(-9,-10,19,12,boot,5)+flower(0,-8,.47),R(-8,-7,18,8,boot,4)+line('M-5 -8L4 -4',milk,2)][p.shoe])),`class="leg l${i}"`))
-let arms=rep(2,i=>G('',T(i?20:-20,0,E(0,-30,6,6,skin)+R(-6,-48,12,p.shirt===0?11:17,c,6)),`class="arm l${1-i}"`))
-let top4=R(-18,-52,36,26,c,7)+[flower(0,-37,.88),R(-18,-50,36,9,shade(c,-24),4)+line('M-5 -44v8M5 -44v8',milk,2)+R(-10,-35,20,7,shade(c,-19)),rep(3,i=>R(-16,-44+i*6,32,3,milk,1,no)),R(-11,-52,22,25,milk,2)+line('M0 -46v18',ink,1)+P('M0 -43l-8 -5v9Zm0 0l8 -5v9Z',gold)][p.shirt]+(p.pants===3?P('M-16 -29H16L23 -15H-23Z',denim):'')
-return legs4+G('',back+arms+top4+face+hair+hat,'class="sway"')
+let c=clothes[p.color],h=hairstyles[p.hair],skin=skins[p.skin],denim=tints[p.trouser],boot=tints[p.sole],accent=['#ed9861','#71bfaf','#c785c3','#424e65'][p.bag]
+let prefix='fig'+(++figureSerial)+'_',defs=''
+function glaze(color,n=30,deep=34){
+let id=prefix+defs.length
+defs+=`<radialGradient id="${id}" cx="33%" cy="23%" r="80%"><stop stop-color="${shade(color,n)}"/><stop offset=".55" stop-color="${color}"/><stop offset=".93" stop-color="${shade(color,-deep)}"/><stop offset="1" stop-color="${shade(color,8-deep)}"/></radialGradient>`
+return `url(#${id})`
+}
+let flesh=glaze(skin,18,37),wool=glaze(c,32,44),hair=glaze(h,46,20),fringe=glaze(h,30,13),leg=glaze(denim,28,32),shoe=glaze(boot,32,40),cream=glaze('#fff1d6',19,36),eye=glaze(['#583831','#406771','#6c5335','#495171'][p.iris],22,32),trim=glaze(accent,34,40),straw=glaze('#e5aa59',42,22),blush=glaze('#f09588',15,6)
+let dim=shade(c,-34),hairlight=shade(h,57),dark=shade(h,-19)
+let rear=E(-2,-93,38,37,hair)+[
+E(-26,-83,12,21,fringe),
+rep(2,j=>T(j?34:-34,-94,G(`rotate(${j?-22:22})`,E(0,14,13,28,hair)+E(2,31,11,16,fringe)+E(0,0,12,7,trim)+flower(0,1,.63,milk)))),
+P('M-37 -101Q-30 -142 7 -125Q41 -119 37 -65L42 -45Q12 -35 -31 -42Q-51 -54 -37 -101Z',hair),
+E(-8,-124,20,20,hair)+R(-20,-118,26,7,trim,3),
+rep(9,j=>E(-34+j*8,-83-29*Math.sin(j*.3927),11,16,hair)),
+P('M-24 -103Q-67 -117 -49 -68Q-43 -42 -56 -39Q-26 -35 -29 -69Z',hair)+E(-33,-98,7,10,trim)
+][p.cut]
+let feet=rep(2,j=>G('',T(j?10:-11,j?-3:0,
+R(-7,-38,15,33,flesh,6)+R(-7,-19,15,14,cream,4)+line('M-5 -15H6',c,2)+
+R(-10,-40,21,p.pants===1?18:27,leg,6)+
+(p.pants===1?'':R(-10,-20,p.pants===2?24:21,8,leg,3)+line('M-8 -15H7',shade(denim,18),1.5))+
+R(-10,-8,25,11,cream,5)+[
+R(-10,-13,24,13,shoe,6)+E(9,-5,7,5,cream)+line('M-2 -10L3 -8M-4 -7L1 -5',milk,2),
+R(-10,-18,20,17,shoe,5)+R(-10,-11,27,11,shoe,6)+R(-11,-20,22,6,cream,2),
+E(2,-6,14,7,shoe)+flower(5,-11,.64,milk),
+R(-10,-7,27,8,shoe,5)+line('M-5 -10L0 -4L5 -10',boot,4)][p.shoe]),`class="leg l${j}"`))
+let arms=rep(2,j=>G('',T(j?21:-20,-53,G(`rotate(${j?-17:16})`,E(0,21,7,8,flesh)+E(0,5,9,16,wool)+R(-8,12,16,7,p.shirt===1?cream:wool,3)+E(j?-4:4,20,3,4,flesh))),`class="arm l${1-j}"`))
+let body=R(-19,-47,40,21,leg,9)+P('M-15 -65Q0 -74 16 -64Q22 -59 23 -35Q3 -27 -21 -35Q-24 -56 -15 -65Z',wool)+line('M-17 -37Q3 -33 20 -38',dim,2)+[
+flower(7,-47,.96,milk)+R(-17,-62,36,8,cream,4),
+E(1,-62,23,11,wool)+line('M-2 -57v11M10 -57v10',milk,2)+P('M-10 -45L-14 -38Q3 -35 15 -39L11 -46Z',wool),
+rep(3,n=>line(`M-19 ${-55+n*7}q18 5 39 0`,milk,3.6)),
+P('M-14 -62L0 -49L5 -55L12 -49L18 -63Z',cream)+P('M5 -54l-10 -6v11Zm0 0l9 -6v11Z',trim)+rep(2,j=>E(5,-46+j*6,1.5,1.5,cream))
+][p.shirt]+(p.pants===3?P('M-20 -34H20L27 -18Q0 -10 -27 -18Z',leg)+rep(5,j=>line(`M${-14+j*7} -32l${j-2} 14`,shade(denim,-29),1.8)):'')
+let accessory=['',line('M20 -60L-14 -38',accent,5)+R(-23,-43,27,19,trim,7)+R(-23,-43,27,10,cream,5)+E(-9,-34,3,3,gold),P('M-21 -58L-27 -31L-17 -32L-8 -54Z',trim)+R(-23,-67,46,13,trim,6),''][p.bag]
+let ears=rep(2,j=>T(j?33:-30,-81,E(0,0,6,8,flesh)+E(0,0,3,4,blush)))
+let head=(p.shape===2?R(-31,-114,65,54,flesh,22):E(2,-88,p.shape===1?29:33,p.shape===1?30:28,flesh))+P('M-29 -95Q-17 -88 4 -97Q25 -88 31 -93Q33 -112 8 -118Q-26 -118 -29 -95','#98472830')
+let eyes=G('',rep(2,j=>T(j?18:-7,-82,p.face===1?line('M-5 0Q0 -7 5 0','#49343b',3.4):E(0,0,5.25,p.face===3?8:7,eye)+E(0,-2,4.6,4.7,'#302c38')+E(-1,-3.4,1.96,2.06,'#fff')+E(2,2.9,.95,1.13,milk)+line('M-5 -4Q-2 -9 4 -6','#3c2e39',1.7))),'class="blinker"')
+let face=rep(2,j=>T(j?25:-17,-74,E(0,0,6,3.5,blush,'opacity=".58"')+rep(3,k=>E(k*3-3,k%2*2-1,.79,.8,'#af6644'))))+eyes+line('M-14 -91q4 -3 9 -2M15 -93q4 -2 8 1',dark,1.8)+E(6,-75,2.5,1.6,shade(skin,-20))+(p.face===2?E(-7,-82,11,10,'#ffffff0e','stroke="#503941" stroke-width="2"')+E(18,-82,11,10,'#ffffff0e','stroke="#503941" stroke-width="2"')+line('M4 -82H7M-18 -82L-29 -85','#503941',2):'')+(p.face===3?E(6,-69,3,3.2,'#8e4b45'):p.face===1?P('M0 -71H12Q7 -59 0 -71Z','#ad555a'):line('M2 -70q4 3.8 8 -1','#89433a',1.9))
+let bangs=P('M-34 -75Q-45 -112 -16 -125Q24 -138 36 -105L34 -79Q27 -91 20 -106Q18 -96 3 -92Q8 -98 4 -104Q-7 -91 -22 -92Q-21 -86 -24 -75Z',fringe)+P('M-25 -96Q-2 -124 26 -111Q-5 -100 -25 -96Z',hair)+line('M-23 -104Q-20 -112 -9 -114M-4 -116L1 -116',hairlight,2.3)
+if(p.cut===4)bangs+=rep(6,j=>E(-27+j*11,-101-Math.sin(j*.6)*3,11,12,hair))
+if(p.cut===2||p.cut===5)bangs+=P('M-29 -102Q-18 -88 -26 -56Q-36 -65 -36 -87Z',hair)+P('M26 -105Q24 -87 34 -68Q38 -90 35 -98Z',hair)
+let hats=[
+P('M-39 -108Q-39 -144 0 -144Q35 -144 39 -108Z',wool)+E(-10,-144,9,9,cream)+R(-41,-117,82,17,wool,8)+rep(12,j=>line(`M${j*6-34} -112v8`,dim,1.3))+flower(22,-110,.8,milk),
+'',
+E(0,-107,53,13,straw)+P('M-34 -111Q-30 -142 0 -140Q31 -141 34 -110Z',straw)+R(-34,-120,68,9,wool,4)+flower(23,-115,1.1,milk),
+rep(2,j=>T(j?20:-17,-131,G(`rotate(${j?13:-12})`,E(0,0,10,24,cream)+E(0,0,5,16,blush))))+R(-35,-119,70,10,cream,5),
+P('M-37 -111Q-37 -143 0 -140Q31 -141 39 -111Z',wool)+E(12,-111,39,7,wool)+E(0,-139,4,4,trim)+flower(6,-124,.8),
+T(-23,-99,G('rotate(-22)',P('M0 0Q-23 -22 -18 6Q-13 15 0 0Q14 17 18 1Q21 -19 0 0Z',wool)+E(0,0,6,6,trim)))
+][p.hat]
+return `<defs>${defs}</defs>`+G('',feet+G('',rear+arms+body+accessory+G('',ears+head+face+bangs+hats,'class="nod"'),'class="sway"'),no)
 }
 function person(p,self){
 let title=clean(p.name)+(self?' · 我':''),w=title.length*16+24
-return E(0,0,27,8,'#633d352b',no)+G('',doll(dress(p)),'class="body"')+R(-w/2,-172,w,28,self?'#fffbe9':clothes[p.color],14,'stroke="white" stroke-width="2"')+label(0,-152,title,'#50352c')
+return E(0,0,31,10,'#5336313a',no)+G('',doll(dress(p)),'class="body"')+R(-w/2,-191,w,28,self?'#fffbe9':clothes[p.color],14,'stroke="white" stroke-width="2"')+label(0,-171,title,'#50352c')
 }
 const walkers=new Map()
 function people(){
@@ -505,7 +651,7 @@ w.el.querySelector('.body').setAttribute('transform',`scale(${w.side} 1)`)
 place(w)
 }
 }
-function place(w){w.el.setAttribute('transform',`translate(${w.x} ${w.y}) scale(${loc===0?.76:.84})`)}
+function place(w){w.el.setAttribute('transform',`translate(${w.x} ${w.y}) scale(${loc===0?.85:.92})`)}
 let lastFrame=0
 function animateWorld(ms){
 requestAnimationFrame(animateWorld)
@@ -525,14 +671,14 @@ function saveMe(){try{localStorage.setItem(key+'-avatar',JSON.stringify({...dres
 function avatar(){
 let p={...dress(me),name:me.name},part=0
 let sections=[
-[['shape','脸型',['圆脸','鹅蛋脸','方圆脸']],['face','表情',['微笑','弯弯眼','圆眼镜','惊喜']],['skin','肤色',skins]],
-[['cut','发型',['短发','双马尾','披肩发','丸子头','小卷发']],['hair','发色',hairstyles],['hat','头饰',['毛线帽','不戴帽子','草帽','兔耳朵']]],
-[['shirt','上衣',['雏菊衫','卫衣','条纹衫','领结衫']],['color','上衣颜色',clothes]],
+[['shape','脸型',['圆脸','鹅蛋脸','方圆脸']],['face','表情',['微笑','弯弯眼','圆眼镜','惊喜']],['skin','肤色',skins],['iris','瞳色',['栗棕','青蓝','琥珀','灰紫']]],
+[['cut','发型',['短发','双马尾','披肩发','丸子头','小卷发','高马尾']],['hair','发色',hairstyles],['hat','头饰',['毛线帽','不戴帽子','草帽','兔耳朵','鸭舌帽','蝴蝶结']]],
+[['shirt','上衣',['雏菊衫','卫衣','条纹衫','领结衫']],['color','上衣颜色',clothes],['bag','配件',['无','斜挎包','围巾']]],
 [['pants','下装',['长裤','短裤','阔腿裤','百褶裙']],['trouser','下装颜色',tints]],
 [['shoe','鞋子',['运动鞋','短靴','小花鞋','凉鞋']],['sole','鞋子颜色',tints]]]
 modal('我的衣橱',`<div id="fitting"><div id="mirror"></div><div><label>昵称<input id="nick" maxlength="8" value="${clean(me.name)}"></label><button class="soft" id="shuffle">随机搭配</button></div></div><div class="parts" id="parts">${['脸','头发','衣服','裤子','鞋子'].map(t=>`<button>${t}</button>`).join('')}</div><div id="looks"></div><button id="wear" class="pill primary">保存造型</button>`)
 function preview(){
-$('mirror').innerHTML=`<svg ${svgattrs} viewBox="-73 -151 146 165"><g class="walking">${E(0,0,28,7,'#3d484c24',no)+doll(p)}</g></svg>`
+$('mirror').innerHTML=`<svg ${svgattrs} viewBox="-79 -162 158 176"><g class="walking">${E(0,0,28,7,'#3d484c24',no)+doll(p)}</g></svg>`
 $('parts').querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('selected',part===i);b.onclick=()=>{part=i;preview()}})
 $('looks').innerHTML=sections[part].map(([k,title,opts])=>`<div class="styleRow"><small>${title}</small><div class="parts">${opts.map((t,i)=>`<button data-prop="${k}" data-opt="${i}" aria-pressed="${i===p[k]}" class="${i===p[k]?'selected ':''}${t.startsWith('#')?'swatch':''}" ${t.startsWith('#')?`style="background:${t}" aria-label="${title} ${i+1}"`:''}>${t.startsWith('#')?'':t}</button>`).join('')}</div></div>`).join('')
 $('looks').querySelectorAll('button').forEach(b=>b.onclick=()=>{p[b.dataset.prop]=+b.dataset.opt;preview()})
@@ -550,29 +696,54 @@ let j=Math.floor(t)%path.length,[x,y]=path[j],[u,v]=path[(j+1)%path.length],a=Ma
 return [...pt(x+(u-x)*b,y+(v-y)*b),u-v>x-y?1:-1,a<1]
 }
 function chicken(){
-return rep(2,i=>G('',T(i?8:-8,0,line('M0 -23V-3L7 0M0 -3L-3 1','#be7638',4)),`class="leg l${i}"`))+P('M-18 -28Q-50 -44 -34 -56Q-21 -48 -14 -39Z',gold)+E(-3,-29,28,22,milk)+E(-10,-30,14,10,'#ffc574')+G('',E(17,-65,6,9,rose)+E(9,-61,7,7,rose)+E(21,-40,5,10,rose)+P('M29 -54L45 -48L29 -43Z',gold)+E(18,-51,16,15,milk)+E(23,-53,3,4,ink,no)+E(17,-47,4,3,rose,no),'class="peck"')
+return rep(2,i=>G('',T(i?8:-8,0,line('M0 -23V-3L7 0M0 -3L-3 1','#be7638',4)),`class="leg l${i}"`))+P('M-18 -28Q-50 -44 -34 -56Q-21 -48 -14 -39Z',gold)+E(-3,-29,28,22,milk)+G('',E(-10,-30,14,10,'#ffc574')+line('M-20 -31l5 4m0 -5l6 3','#df9548',1.6),'class="wing"')+G('',E(17,-65,6,9,rose)+E(9,-61,7,7,rose)+E(21,-40,5,10,rose)+P('M29 -54L45 -48L29 -43Z',gold)+E(18,-51,16,15,milk)+E(23,-53,3,4,ink,no)+E(24,-54,1,1,milk,no)+E(17,-47,4,3,rose,no),'class="peck"')
 }
 function cow(){
-return G('',P('M-36 -46Q-59 -60 -55 -24','none','stroke-width="4"')+E(-55,-23,5,8,ink),'class="tail"')+rep(4,i=>G('',T((i<2?-29:16)+i%2*12,0,R(-6,-30,12,28,milk,5)+R(-6,-8,13,8,'#715348')),`class="leg l${[1,0,0,1][i]}"`))+E(-17,-22,16,10,rose)+R(-43,-61,84,45,'#fff8e7',19)+P('M-37 -52Q-31 -62 -11 -60Q-4 -43 -17 -37Q-40 -34 -37 -52Z M2 -17Q-3 -38 18 -32L24 -17Z','#72554a',no)+G('',rep(2,i=>T(i?54:15,-69,E(0,2,12,7,'#9d715b')+P('M-4 1L1 -15Q13 -1 4 3Z',gold)))+R(11,-75,49,44,'#fffbeb',18)+E(24,-61,10,12,'#906452',no)+E(34,-40,24,12,'#f6b599')+rep(2,i=>E(25+i*20,-59,3,4,ink,no)+E(28+i*13,-41,2,3,ink,no)),'class="peck"')
+return G('',P('M-36 -46Q-59 -60 -55 -24','none','stroke-width="4"')+E(-55,-23,5,8,ink),'class="tail"')+rep(4,i=>G('',T((i<2?-29:16)+i%2*12,0,R(-6,-30,12,28,milk,5)+R(-6,-8,13,8,'#715348')),`class="leg l${[1,0,0,1][i]}"`))+E(-17,-22,16,10,rose)+R(-43,-61,84,45,'#fff8e7',19)+P('M-37 -52Q-31 -62 -11 -60Q-4 -43 -17 -37Q-40 -34 -37 -52Z M2 -17Q-3 -38 18 -32L24 -17Z','#72554a',no)+G('',rep(2,i=>T(i?54:15,-69,E(0,2,12,7,'#9d715b')+P('M-4 1L1 -15Q13 -1 4 3Z',gold)))+R(11,-75,49,44,'#fffbeb',18)+E(24,-61,10,12,'#906452',no)+E(34,-40,24,12,'#f6b599')+rep(2,i=>E(25+i*20,-59,3,4,ink,no)+E(26+i*20,-60,1.15,1.1,milk,no)+E(28+i*13,-41,2,3,ink,no)),'class="peck"')
 }
 function livestock(){return rep(2,i=>{
-let [x,y,d,walk]=petPose(i),s=i?'取牛奶':'捡鸡蛋',left=home.animals[i]-now()
-return G(`translate(${x} ${y})`,E(0,0,i?51:34,12,'#534c2b30',no)+G(`scale(${d} 1)`,i?cow():chicken(),`id="animalBody${i}" class="${walk?'walking':''}"`)+R(-50,-119,100,29,left>0?milk:'#fff1a9',14)+label(0,-99,left>0?duration(left):s,ink,16),`data-animal="${i}" role="button" tabindex="0" aria-label="${s}" class="plot pet" id="animal${i}"`)
+let [x,y,d,walk]=petPose(i),s=i?'奶牛':'小鸡'
+return G(`translate(${x} ${y})`,E(0,0,i?51:34,12,'#534c2b30',no)+G(`scale(${d} 1)`,i?cow():chicken(),`id="animalBody${i}" class="${walk?'walking':''}"`),`data-animal="${i}" role="button" tabindex="0" aria-label="${s}" class="plot pet" id="animal${i}"`)
 })}
 function roam(){
 for(let i=0;i<2;i++){
 let a=$('animal'+i),b=$('animalBody'+i)
-if(!a||!b||a.matches(':hover,:focus'))continue
+if(!a||!b||a.matches(':active'))continue
 let [x,y,d,walk]=petPose(i)
 a.setAttribute('transform',`translate(${x} ${y})`)
 b.setAttribute('transform',`scale(${d} 1)`);b.classList.toggle('walking',walk)
 }}
 
 
-const china=['#fff7dd','#c0e7ea','#f3c6d7'],herb=['🌿','🌼','🍃']
-function platter([dish,plate,garnish,pos]){
-let a=pos*Math.PI/3
-return E(0,5,90,57,shade(china[plate],-31))+E(0,0,90,57,china[plate])+E(0,0,76,46,'#fffbea','stroke="#dcbc86" stroke-width="2"')+rep(12,i=>E(82*Math.cos(i*Math.PI/6),51*Math.sin(i*Math.PI/6),3,2,'#bf8860',no))+(dish<0?label(0,9,'＋',wood,32):label(0,23,recipes[dish][0],ink,71))+(pos<0?'':label(Math.cos(a)*52,Math.sin(a)*32+9,herb[garnish],ink,26))
+const china=['#fff7dd','#acdbe2','#f6b9cd'],herb=['#59a469','#ee987a','#84b456']
+function garnishArt(g){return g===1?flower(0,0,1.14,rose):G('rotate(-18)',P('M0 0Q-20 1 -16 -14Q-3 -15 0 0M0 0Q-1 -14 17 -11Q15 4 0 0',herb[g])+line('M-11 -9L0 0L12 -8','#d1ef9d',1.5))}
+function ingredient(k){
+let c=['#f49240','#ee6052','#ffcc4c','#ed9746','#e6b377','#ee6172','#ffe2bc','#fff8e1'][k]
+if(k===2)return R(-18,-12,36,24,c,9)+rep(8,j=>R((j%4)*8-16,j<4?-10:0,8,10,j%3?gold:'#ffdf77',3,'stroke="#e1a94c" stroke-width="1"'))
+if(k===6)return P('M-20 1Q-25 -10 -11 -12Q3 -24 15 -10Q28 1 16 8Q3 19 -14 12Q-21 12 -20 1',milk)+E(2,-2,10,8,gold)
+if(k===7)return E(0,2,19,12,'#efe5cc')+E(0,-2,19,11,'#fffbee')+E(-1,-6,11,6,'white',no)
+return E(0,3,18,14,shade(c,-14))+E(0,-1,18,13,c)+E(0,-2,14,10,shade(c,22),no)+(k===0?E(0,-2,7,5,'#ffbe72',no):rep(k===4?3:5,i=>E(10*Math.sin(i*1.26),-2+7*Math.cos(i*1.26),1.5,2,milk,no)))
+}
+function bite(i,j){
+if(i===0)return E(0,8,22,8,'#e59847')+P('M-21 8L-15 -15H15L21 8Q5 19 -21 8Z','#ffdc86')+E(0,-15,15,6,'#ba683d')+line('M-10 -8L-12 6','#fff2c8',3)
+if(i===4)return E(0,3,24,14,'#ef8892')+E(0,-4,22,19,['#fbaab4','#fff0cb','#f295a4'][j])+P('M-16 -8q6 -14 19 -9q-15 2 -19 9','#fff6e4',no)
+if(i===6)return E(0,3,24,15,'#c57233')+E(0,-2,24,14,'#edac52')+rep(4,n=>E(n*9-14,n%2*9-7,3,2,gold,no))
+if(i===7)return E(0,1,24,14,'#bd743d')+E(0,-4,22,11,'#ffdb92')+line('M-8 -11l4 13M1 -13l4 14','#c98241',3)+R(4,-11,9,8,milk)
+let needs=recipes[i][2]
+return T(-6,2,ingredient(needs[j%needs.length]),.92)+T(9,-9,ingredient(needs[(j+1)%needs.length]),.8)
+}
+function platter([dish,plate,garnish,pos,layout]){
+let a=pos*Math.PI/3,pts=layout||[-33,6,0,-12,33,6]
+return E(0,6,90,57,shade(china[plate],-37))+E(0,0,90,57,china[plate])+E(0,0,76,46,[2,3].includes(dish)&&layout?'#f7c075':'#fffbef','stroke="#d0aa74" stroke-width="2"')+rep(12,i=>E(82*Math.cos(i*Math.PI/6),51*Math.sin(i*Math.PI/6),3,2,'#bf8860',no))+(dish<0?'':rep(3,j=>pts[j*2]==null?'':T(pts[j*2],pts[j*2+1],bite(dish,j),.88)))+(pos<0?'':T(Math.cos(a)*51,Math.sin(a)*30+2,garnishArt(garnish),.92))
+}
+function prepItem(k){
+if(k===6)return E(4,38,37,10,'#77402522',no)+P('M-36 4C-37 -30 -20 -58 0 -58C22 -58 37 -25 36 5C35 61 -35 61 -36 4','#ffdfb9')+P('M-30 -2Q-26 -46 0 -48Q-23 -31 -24 -3','#fff5da',no)+E(-9,6,3,2,wood,no)
+if(k===7)return R(-36,-44,72,113,'#eff8fb',16)+R(-21,-74,42,38,'#f7fdff',6)+R(-25,-80,50,15,blue,4)+R(-31,-32,62,89,'#fffde9',13,no)+R(-35,-14,70,46,'#abd7df',10)+flower(0,9,1.62,milk)+line('M-24 -32V-19','white',5)
+let c=['#f18d38','#ec5a4d','#ffca4c','#ec9841','#d8a063','#ed5e75'][k]
+return E(0,35,116,18,'#8e552428',no)+([P('M-111 6Q-120 -4 -88 -10L85 -36Q117 -28 103 25Q97 38 66 30Z',c)+rep(5,j=>line(`M${j*34-53} ${-13-j*4}l5 13`,'#d67428',3)),P('M-102 -7Q-90 -61 -23 -46Q41 -61 81 -37Q119 -14 92 21Q71 55 2 48Q-104 50 -102 -7Z',c),R(-105,-34,210,68,gold,29)+rep(60,n=>R(-96+n%12*16,-30+Math.floor(n/12)*12,16,13,n%4?gold:'#ffe287',4,'stroke="#dca338" stroke-width="1.5"')),E(0,0,107,54,c)+E(0,0,74,53,'#ffac53')+E(0,-2,36,52,'#ffbd64'),P('M-101 2Q-102 -46 -56 -45Q-23 -51 27 -45Q96 -47 101 -16Q116 35 51 42Q-96 60 -101 2Z',c)+rep(12,j=>E(j*53%165-83,j*29%63-31,3,2,'#b77942',no)),P('M-95 12Q-115 -2 -80 -20L54 -54Q104 -55 107 -1Q108 46 58 49Z',c)+rep(20,j=>E(j*43%148-64,(j*17%49-25)*(j%4?.98:.5),2,3,milk,no))][k])+(k===4?'':T(97,-5,G('rotate(72)',leaves(0,0,.92))))+P('M-54 -9Q-27 -26 49 -28Q-29 -18 -54 -9','#fff5dc88',no)
+}
+function utensilPan(cold){
+return E(0,13,98,68,'#2c283d50',no)+P('M-96 0Q-87 92 0 84Q92 86 96 0Z',cold?blue:'#656477')+E(0,0,97,65,cold?'#e4f5ef':'#90939e')+E(0,0,89,58,cold?'#cde6eb':'#424353')+E(0,0,75,47,cold?'#ebf6fa':'#555461','stroke="#ffffff46"')+(!cold?G('rotate(-10)',R(84,-12,46,24,'#b6b3aa',6)+R(112,-15,118,30,'#ac6243',14)+R(113,-14,116,21,'#ce865c',10,no)+line('M130 -8H197','#efb67f',3)+E(210,0,6,5,'#7f4b46')):'')
 }
 function tableFood(id){
 return id!==tableID(home)?'':home.served.map((a,i)=>a?at(46*(i-1),0,78,T(0,0,platter(a),.238)):'').join('')
@@ -583,100 +754,167 @@ modal('小屋厨房',`<div id="menuview">${!stove?'<button class="pill primary" 
 ${home.served.some(Boolean)?`<b>一起吃饭</b>${home.served.map((a,i)=>a?`<div class="dish"><span>${recipes[a[0]][0]}</span>${recipes[a[0]][1]}<button data-action="dine" data-slot="${i}">享用</button><button data-action="pack" data-slot="${i}">入库</button></div>`:'').join('')}<hr>`:''}
 <small>${!available?'餐桌满啦，先享用或收起一道菜。':'食材旁是库存。每样用一份，上桌才扣除。'}</small>
 ${recipes.map(([symbol,name,needs],i)=>`<div class="dish"><span>${symbol}</span><div>${name}<small>${needs.map(k=>`<em class="${home.pantry[k]?'enough':'low'}">${foods[k]} ×${home.pantry[k]}</em>`).join(' ')}</small></div><button ${stove&&table&&available&&needs.every(k=>home.pantry[k])?'':'disabled'} data-dish="${i}">备菜</button></div>`).join('')}
-<small>到农场取鸡蛋和牛奶，就能做第一份布丁。蔬果可在花园和农场种植。</small></div>`)
+<small>按住厨具，用手指或鼠标移动。摆好盘、端上桌后才扣除食材。</small></div>`)
 for(let [id,k] of [['install',20],['dining',23]])if($(id))$(id).onclick=()=>{$('modal').close();add(k);choose('');menu()}
 $('menuview').querySelectorAll('[data-dish]').forEach(b=>b.onclick=()=>beginDish(+b.dataset.dish))
 $('menuview').querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>{let i=+b.dataset.slot,op=b.dataset.action;effect('eat');issue({op,i,old:home.served[i]},op==='dine'?'好好吃！':'已经放进共享仓库')})
 }
 $('cook').onclick=menu
+
 function beginDish(i){
-const [symbol,name,needs]=recipes[i],cold=i===4||i===5,level=[0,2,1,0,0,0,1,2][i],fires=['小火','中火','大火'],verb=['搅拌蛋奶','翻炒','熬煮','搅拌浓汤','搅打奶油','拌匀','翻面','翻烤'][i]
-let step=0,index=0,cut=0,heat=-1,stirs=0,plate=0,garnish=0,pos=-1,placed=false,last=0
-modal(symbol+' '+name,`<div id="kitchenPlay"><div id="steps"></div><p id="guide"></p><svg ${svgattrs} id="bench" viewBox="0 0 400 206"></svg><div id="actions"></div><small>每样食材用一份。中途关闭不会消耗食材。</small></div>`)
+const [icon,name,needs]=recipes[i],cold=i===4||i===5
+let step=0,index=0,cut=0,progress=0,plate=0,garnish=0,pos=-1,layout=Array(6).fill(null),held=null,tool=null,next=0,lastSound=0,panX=340,panY=84,angle=0,active=false
+modal(icon+' '+name,`<div id="kitchenPlay"><div id="steps"></div><p id="guide" aria-live="polite"></p><svg ${svgattrs} id="bench" viewBox="0 0 500 342" tabindex="0" aria-label="互动料理台"></svg><div id="stylePick"></div><small id="cookHint">用手指或鼠标拖动 · 端上桌才会消耗食材</small></div>`)
 $('modal').scrollTop=0
-let bench=$('bench'),actions=$('actions'),guide=$('guide')
-const ptAt=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(bench.getScreenCTM().inverse())
-function controls(group,opts,active){return '<div class="parts">'+opts.map((s,n)=>`<button data-${group}="${n}" class="${n===active?'selected':''}">${s}</button>`).join('')+'</div>'}
-function go(title,fn,disabled=false){
-actions.innerHTML+=`<button class="pill primary" id="advance" ${disabled?'disabled':''}>${title}</button>`
-$('advance').onclick=disabled?null:fn
+let bench=$('bench'),guide=$('guide'),picker=$('stylePick')
+const near=(x,y,a,b,r)=>Math.hypot(x-a,y-b)<=r
+const point=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(bench.getScreenCTM().inverse())
+const mat=R(0,0,500,342,'#f8e4c0',21,no)+rep(9,j=>line(`M10 ${20+j*38}H490`,'#f4d5ac',1.4))
+let tray=R(18,86,464,236,'#b47147',24)+R(18,77,464,232,'#e6a668',25)+R(27,86,446,213,'#f3be81',20)+rep(6,j=>line(`M48 ${108+j*33}h404`,'#e7ae72',2))+E(63,195,14,29,'#c18b60')+E(63,198,11,24,'#ffedcb',no)
+let knife=E(24,7,46,9,'#7345332b',no)+P('M0 7Q-21 -13 -15 -68L56 -68V-41L16 -38Z','#bac9d7')+P('M0 7L-5 -16L11 -44L53 -48V-41L16 -38Z','white',no)+P('M-3 -63H15L-5 -18L-10 -33Z','#edf5f7',no)+R(52,-67,18,26,'#84848f')+R(64,-72,101,34,'#884b35',12)+R(68,-68,91,18,'#b96e48',7,no)+rep(2,n=>E(82+64*n,-55,4,4,milk))
+const tracks=[172,244,316]
+function makeTargets(){
+if(step===0){let k=needs[index];return k<6?[[0,tracks[cut],115,1]]:[[0,114,146,1]]}
+if(step===1)return [[0,cold?panX:panX+162,cold?panY:panY-28,1]]
+if(step===2)return [...[0,1,2].map(j=>layout[2*j]==null?[j,88,66+j*97,1]:[j,314+layout[2*j]*1.73,173+layout[2*j+1]*1.73,1]),...[0,1,2].map(j=>[3+j,246+j*70,302,1])]
+return [[0,250,260,1]]
 }
-function bind(k,fn){actions.querySelectorAll(`[data-${k}]`).forEach(b=>b.onclick=()=>fn(+b.dataset[k]))}
-function redraw(){
+function showStage(){
 $('steps').innerHTML=['备菜','烹饪','摆盘','上桌'].map((s,j)=>`<b class="${step===j?'current':''}">${j<step?'✓':j+1} ${s}</b>`).join('')
-bench.onpointerdown=bench.onpointermove=bench.onpointerup=null
-actions.innerHTML=''
-;[prep,cook,arrange,finish][step]()
+picker.innerHTML=''
+if(step===2){
+picker.innerHTML=`<div class="parts">${['奶油瓷盘','湖蓝瓷盘','樱花瓷盘'].map((s,n)=>`<button class="${n===plate?'selected':''}">${s}</button>`).join('')}</div>`
+picker.querySelectorAll('button').forEach((b,n)=>b.onclick=()=>{plate=n;showStage()})
 }
-
-function prep(){
-let k=needs[index],veg=k<6,n=veg?3:2,act=veg?'切一刀':k===6?['敲开蛋壳','打入碗中'][cut]:['倾斜奶瓶','倒入牛奶'][cut]
-guide.textContent=`${foods[k]}（${index+1}/${needs.length}） · `+(veg?'沿虚线点按或向下切':act)
-let board=R(30,31,340,155,'#bc7850',23)+R(30,24,340,154,'#f1bf85',23)+rep(7,j=>line(`M54 ${41+j*20}h292`,'#e6ad70',2))+E(55,99,9,9,milk)
-let color=['#f8873c','#ed6851','#ffca42','#fa9c41','#d49c60','#ec606b'][k]
-if(veg){
-let pieces=rep(4,j=>T(94+j*50-(j<cut?10:0),97+(j<cut?10:0),R(0,-29,49,59,color,k===0?10:18)+E(9,0,9,26,shade(color,24))+rep(3,q=>E(9,-13+q*12,2,3,milk,no))+(j===3?leaves(49,0,.72):'')))
-let knife=T(144+cut*50,56,G('',P('M0 0L65 -35L77 -12L15 22Q2 22 0 0Z','#d9e9ea')+P('M65 -35L110 -56L117 -41L73 -19Z',ink),'class="knife"'))
-bench.innerHTML=board+pieces+rep(3,j=>j<cut?'':line(`M${144+j*50} 54v98`,milk,3).replace('<path','<path stroke-dasharray="5 6"'))+knife+label(68,67,glyph[k],ink,36)
+paint()
+}
+function paint(){
+let out=mat,hint=''
+if(step===0){
+let k=needs[index],x=tool?.x??114,y=tool?.y??146
+hint=foods[k]+' · '+(k<6?'握住刀柄，沿亮线向下切 '+(cut+1)+'/3':k===6?'把鸡蛋拖到碗沿敲开':'把奶瓶拖到碗口，倾倒牛奶')
+if(k<6){
+let track=tracks[cut],drop=tool?Math.max(0,tool.y-115):0,visible=prepItem(k)
+out+=tray+rep(4,j=>{let left=[85,172,244,316][j],w=[87,72,72,114][j],shift=j<cut?-(cut-j)*13:0
+return `<clipPath id="piece${j}"><rect x="${left}" y="108" width="${w}" height="171"/></clipPath>`+G(`translate(${shift} ${j<cut?10+j%2*10:0})`,`<g clip-path="url(#piece${j})">${T(244,197,visible,1.22)}</g>`+(j<cut?E(left+w,197,8,21+(k===0?j*5:12),['#ffc584','#ffb08a','#ffe080','#ffc668','#fff0c8','#ffafb1'][k]):''))})
+out+=line(`M${track} 124V279`,'#fffbed',5).replace('<path','<path stroke-dasharray="8 9"')+P(`M${track-10} 271h20l-10 11Z`,'#fffbed',no)+T(track,115+drop,knife)+E(track+116,60+drop,49,22,'#fff8bf26','stroke="#fffdea" stroke-width="2" stroke-dasharray="5 6"')
 }else{
-let bowl=T(200,128,P('M-86 0Q-73 59 -30 59H30Q73 59 86 0Z',blue)+E(0,0,86,19,milk)+E(0,0,70,13,k===6?'#fffef5':'#ffda7a',no))
-let egg=cut?P('M130 41Q120 101 176 76L165 65L152 70Z M270 41Q280 101 224 76L235 65L248 70Z',milk)+E(200,91,17,20,gold):E(200,59,29,38,milk)+line('M179 66L190 57L200 71L211 60L221 66',wood,3)
-let jar=T(cut?254:200,63,G(`rotate(${cut?-72:0})`,R(-24,-26,48,64,'#fffdfa',10)+R(-16,-46,32,22,milk)+R(-20,-50,40,10,blue)+flower(0,6,1.35,blue)))+(cut?line('M210 49Q194 70 199 125','#ffffff',9):'')
-bench.innerHTML=bowl+(k===6?egg:jar)
+let close=x>238&&y<219
+out+=E(343,248,123,37,'#684a3926',no)+T(341,184,P('M-112 0Q-93 107 0 107Q94 107 112 0Z','#80adba')+E(0,0,112,42,'#eef8ef')+E(0,0,101,33,'#c9e5de')+E(0,11,86,20,index?'#ffdf87':'#fbf7e5',no))
+if(k===6&&close)out+=T(x,y,P('M-71 -30Q-84 33 -24 16L-40 2L-28 -28Z M71 -30Q84 33 24 16L40 2L28 -28Z','#ffdfbc')+E(0,24,19,22,gold))
+else out+=T(x,y,G(`rotate(${k===7?-Math.min(108,Math.max(0,(x-146)*.54)):0})`,prepItem(k)))
+if(k===7&&close)out+=line(`M${x-70} ${y+7}Q${x-94} ${y+14} 301 190`,'#fffef3',10)
 }
-function chop(){
-effect(veg?'chop':k===6?'soil':'pour')
-if(++cut===n){cut=0;if(++index===needs.length)step=1}
-redraw()
+}else if(step===1){
+hint=cold?(i===4?'握住打蛋器，绕碗搅打奶油':'握住木勺，绕碗拌匀沙拉'):'握住木柄，把锅移到火上，来回晃锅翻炒'
+let x=cold?233:panX,y=cold?175:panY
+out+=R(23,23,454,271,'#a2b4ae',28)+R(34,32,432,249,'#dbe1d6',25)
+if(!cold)out+=E(171,214,120,69,'#454455')+E(171,215,97,54,'#716775')+rep(14,j=>T(171+93*Math.cos(j*.449),222+52*Math.sin(j*.449),G('',P('M-10 0Q-14 -11 0 -38Q14 -10 10 0Z','#67c3ed',no)+E(0,-7,5,9,'#ccf6ff',no),'class="flame"')))
+let food=rep(8,j=>{let t=j*Math.PI/4+progress*.009;return T(55*Math.cos(t)+angle,33*Math.sin(t)-Math.abs(angle)*1.5,progress>360?bite(i,j%3):ingredient(needs[j%needs.length]),.82)})
+out+=T(x,y,G(`rotate(${angle*.72})`,utensilPan(cold)+food),cold?1.32:1)
+if(cold)out+=T(panX,panY,G('rotate(35)',R(-11,-62,22,107,wood,10)+(i===4?rep(3,j=>E(0,62,8+j*6,36,'none','stroke="#737b8f" stroke-width="4"')):E(0,62,21,32,wood))))
+if(!cold&&progress>10)out+=rep(3,j=>T(x-44+j*44,y-57,G('',line('M0 0q-12 -16 0 -28t1 -23','white',6),'class="steam"')))
+out+=R(67,308,366,17,'#e8bd8c',8,no)+R(67,308,366*progress/650,17,'#7ca775',8,no)+label(250,286,Math.floor(progress/6.5)+'%',ink,19)
+}else if(step===2){
+hint=layout.includes(null)?'把左边三份食物逐一拖进盘里':'从下方挑一种装饰，拖到盘里完成摆盘'
+let l=layout.slice();if(held&&held.j<3)l[held.j*2]=null
+out+=R(23,16,132,303,'#bf885f',22)+R(23,10,132,299,'#f7bf89',22)+rep(3,j=>E(89,66+j*97,51,41,'#db9f69'))+E(317,187,156,100,'#69432222',no)+T(314,173,platter([i,plate,garnish,-1,l]),1.73)
+out+=rep(3,j=>layout[2*j]==null&&held?.j!==j?T(88,66+j*97,bite(i,j),1.48):'')+rep(3,j=>T(246+j*70,302,E(0,0,29,24,milk)+garnishArt(j)))
+if(held)out+=T(tool.x,tool.y,held.j<3?bite(i,held.j):garnishArt(held.j-3),1.59)
+}else{
+hint='端起下方的盘子，拖到餐桌上的空位'
+out+=R(8,29,484,147,wood,20)+R(8,17,484,145,'#edb880',20)+R(10,57,480,64,milk,3,no)+rep(3,j=>T(92+158*j,89,home.served[j]?platter(home.served[j]):E(0,0,86,57,'#fffcf3','stroke-width="3" stroke-dasharray="7 7"')+label(0,9,'空位',wood,22),.8))+T(tool?.x??250,tool?.y??260,platter([i,plate,garnish,pos,layout]),held?.j===0?.86:1.12)
 }
-go(`${act}　${cut+1} / ${n}`,chop)
-let start=null
-bench.onpointerdown=e=>{start=ptAt(e)}
-bench.onpointermove=e=>{if(!start||!e.buttons||!veg)return;let p=ptAt(e);if(p.y-start.y>28&&Math.abs(p.x-144-cut*50)<36){start=null;chop()}}
-bench.onpointerup=e=>{if(!start)return;let p=ptAt(e);start=null;if(!veg||Math.abs(p.x-144-cut*50)<36)chop();else toast('从左往右，沿虚线切下去')}
-}
-function cook(){
-let ready=heat===level
-guide.textContent=cold?(ready?`连续${verb}，也可以在碗里滑动`:(i===4?'先放进冰浴盆':'把食材倒入沙拉碗')):`调到${fires[level]}，再在锅中滑动或点击「${verb}」`
-let stoveArt=R(90,137,220,47,'#b9c6bd',15)+rep(3,j=>E(168+j*32,170,8,8,heat===j?rose:milk))+(heat>=0?rep(6,j=>T(127+j*29,152,G('',P('M0 0Q-25 -5 0 -36Q25 -8 0 0',heat===2?rose:gold),'class="flame"'),.6+heat*.28)):'')+R(274,71,106,22,wood,9)
-let pan=P('M83 84Q96 159 200 151Q304 159 317 84Z',cold?blue:'#5c626c')+E(200,84,117,43,cold?milk:'#48444a')+E(200,84,103,34,stirs>3?'#ffd278':'#f9e7c4')+rep(7,j=>{let a=j*.897+stirs*1.36;return label(200+73*Math.cos(a),92+20*Math.sin(a),stirs>=4?symbol:glyph[needs[j%needs.length]],ink,23)})
-let spoon=T(200+Math.sin(stirs*2)*57,88,G(`rotate(${stirs%2?29:-23})`,R(-5,-91,10,85,wood,5)+E(0,-3,13,20,wood)))+(ready&&!cold?rep(3,j=>T(131+j*59,51,G('',line('M0 0q-12 -10 0 -22t0 -19','white',5),'class="steam"'))):'')
-bench.innerHTML=E(200,169,135,26,'#54311c22',no)+(cold?'':stoveArt)+pan+spoon+R(100,192,200,10,'#f2dbc0',5,no)+R(100,192,stirs*40,10,sage,5,no)
-function stir(){if(!ready)return toast(cold?'请先准备好食材':'先调到'+fires[level]);effect(cold?'pour':'stir');if(++stirs>=5)step=2;redraw()}
-if(cold&&!ready)go(i===4?'放入冰浴盆':'倒入沙拉碗',()=>{heat=level;effect('pour');redraw()})
-else{
-if(!cold)actions.innerHTML=controls('heat',fires,heat)
-go(`${verb}　${stirs} / 5`,stir,!ready)
-bind('heat',n=>{heat=n;effect('sizzle');redraw()})
-bench.onpointerdown=e=>{last=Date.now();stir()}
-bench.onpointermove=e=>{if(!ready||!e.buttons||Date.now()-last<170)return;last=Date.now();stir()}
-}
+if(guide.textContent!==hint)guide.textContent=hint
+bench.innerHTML=out
 }
 
-function arrange(){
-guide.textContent=!placed?'挑个盘子，亲手把菜盛进去':'选装饰，点盘子放在喜欢的位置'
-bench.innerHTML=T(200,101,platter([placed?i:-1,plate,garnish,pos]),1.58)
-actions.innerHTML=controls('plate',['奶油瓷盘','湖蓝瓷盘','樱花瓷盘'],plate)+(placed?controls('herb',['🌿 薄荷','🌼 小花','🍃 嫩叶'],garnish):'')
-function setDish(n){if(!placed)placed=true;else pos=n;effect('pick');redraw()}
-bench.onpointerdown=e=>{let {x,y}=ptAt(e);if(Math.hypot((x-200)/146,(y-101)/95)<=1)setDish((6+Math.round(Math.atan2((y-101)*1.6,x-200)*3/Math.PI))%6)}
-go(!placed?'盛入盘中':pos<0?'点缀在右上方':'摆好啦，去餐桌',()=>{if(pos<0)setDish(5);else{step=3;redraw()}})
-bind('plate',n=>{plate=n;redraw()})
-bind('herb',n=>{garnish=n;redraw()})
+function start(e){
+if(held||active||e.button!==0)return
+let {x,y}=point(e),targets=makeTargets(),item
+if(step===0&&needs[index]<6){
+let cx=tracks[cut]
+if(x<cx-64||x>cx+179||y<24||y>135)return
+item=targets[0]
+}else if(step===1){
+let [j,cx,cy]=targets[0]
+if(cold?!near(x,y,cx,cy,80):Math.abs(x-cx)>79||Math.abs(y-cy)>44)return
+item=targets[0];angle=0
+}else{
+item=targets.sort((a,b)=>Math.hypot(x-a[1],y-a[2])-Math.hypot(x-b[1],y-b[2])).find(([j,cx,cy])=>step===3?Math.hypot((x-cx)/109,(y-cy)/76)<=1:near(x,y,cx,cy,step===0?77:j>=3?34:52))
+if(!item)return
+if(step===2&&item[0]>=3&&layout.includes(null))return
 }
-function finish(){
-guide.textContent='选一个空位，把菜端上餐桌'
-bench.innerHTML=R(7,34,386,149,wood,25)+R(7,23,386,149,'#edb880',25)+R(13,65,374,63,milk,3,no)+rep(3,j=>T(79+121*j,97,platter(home.served[j]||[-1,0,0,-1]),.61))
-actions.innerHTML=controls('seat',['左边','中间','右边'],-1)
-function serve(slot){
-if(home.served[slot]){redraw();return toast('这里已经有菜了')}
-if(issue({op:'serve',i,slot,plate,garnish,pos})){effect('pick');$('modal').close();choose('');toast(name+'上桌啦，点餐桌就能享用')}else redraw()
+let [j,cx,cy]=item
+held={id:e.pointerId,j,ox:x-cx,oy:y-cy,x,y,last:performance.now()}
+tool={x:cx,y:cy};bench.setPointerCapture(e.pointerId);bench.classList.add('working')
+paint()
 }
-bind('seat',serve)
-actions.querySelectorAll('[data-seat]').forEach(b=>b.disabled=!!home.served[+b.dataset.seat])
-bench.onpointerdown=e=>serve(clamp(Math.round((ptAt(e).x-79)/121),0,2))
+function moveTool(e){
+if(!held||e.pointerId!==held.id)return
+let p=point(e),x=clamp(p.x-held.ox,10,490),y=clamp(p.y-held.oy,7,335)
+if(step===0&&needs[index]<6){x=tracks[cut];y=clamp(y,115,275)}
+else if(step===1){
+let nx=clamp(x-(cold?0:162),cold?134:108,cold?345:265),ny=clamp(y+(cold?0:28),cold?99:73,cold?224:227)
+let t=performance.now(),dist=Math.hypot(nx-panX,ny-panY),elapsed=Math.max(0,t-held.last)
+let inZone=near(nx,ny,cold?233:171,cold?149:191,cold?107:87)
+angle=clamp((nx-panX)*.95+angle*.65,-16,16)
+if(inZone&&dist>.2){
+progress=Math.min(650,progress+Math.min(70,dist,elapsed*1.5+4))
+if(t-lastSound>235){effect(cold?'pour':'stir');lastSound=t}
 }
+held.last=t;panX=nx;panY=ny
+if(progress>=650){cancelTool();step=2;effect('pick');showStage();return}
+}
+tool={x,y};paint()
+}
+function cancelTool(){
+let id=held?.id
+held=null;tool=null;angle=0;bench.classList.remove('working')
+if(id!=null&&bench.hasPointerCapture?.(id))bench.releasePointerCapture(id)
+}
+function end(e){
+if(!held||held.id!==e.pointerId)return
+moveTool(e)
+if(!held)return
+let {x,y}=tool,{j}=held;cancelTool()
+if(step===0){
+let veg=needs[index]<6
+if(veg?y>=232:x>=233&&x<=446&&y>=60&&y<=222){
+effect(veg?'chop':needs[index]===6?'soil':'pour')
+if(!veg||++cut===3){index++;cut=0}
+if(index===needs.length){step=1;panX=cold?282:254;panY=cold?122:90;effect(cold?'pour':'sizzle')}
+}
+}else if(step===2&&Math.hypot((x-314)/141,(y-173)/88)<=1){
+if(j<3){
+let u=Math.round(clamp((x-314)/1.73,-58,58)),v=Math.round(clamp((y-173)/1.73,-34,34))
+const free=(a,b)=>[0,1,2].every(h=>j===h||layout[2*h]==null||!near(a,b,layout[2*h],layout[2*h+1],23))
+if(!free(u,v)){
+let spots=[[-39,3],[39,3],[0,-19],[0,19],[-31,-20],[31,-20]]
+let target=spots.filter(p=>free(...p)).sort((a,b)=>Math.hypot(a[0]-u,a[1]-v)-Math.hypot(b[0]-u,b[1]-v))[0]
+if(target)[u,v]=target
+}
+layout[2*j]=u;layout[2*j+1]=v;effect(43)
+}else{
+garnish=j-3;pos=(Math.round(Math.atan2((y-173)*1.6,x-314)*3/Math.PI)+6)%6;step=3;effect('pick')
+}
+}else if(step===3){
+let slot=Math.round((x-92)/158)
+if(slot>=0&&slot<3&&y<160){
+if(home.served[slot])toast('这里已经有菜啦，换一个空位')
+else if(issue({op:'serve',i,slot,plate,garnish,pos,layout:layout.slice()})){
+active=true;effect('pick');$('modal').close();choose('');toast(name+'上桌啦！');return
+}
+}
+}
+showStage()
+}
+bench.onpointerdown=start
+bench.onpointermove=moveTool
+bench.onpointerup=end
+bench.onpointercancel=bench.onlostpointercapture=e=>{if(e.pointerId===held?.id){cancelTool();paint()}}
 
-redraw()
+showStage()
 }
 
 
@@ -694,10 +932,12 @@ let v=data[chosen]
 if(!v){chosen='';$('palette').hidden=true}
 $('app').classList.toggle('lounge',loc===0);$('app').classList.toggle('outdoor',loc>=3);$('app').classList.toggle('gardening',loc>=3&&tab!==6);$('app').classList.toggle('editing',!!v);$('app').classList.toggle('night',!!home.night)
 $('edit').hidden=!v;$('what').textContent=v?items[v.k][0]:''
-$('world').innerHTML=loc<3?room(data.wall,data.floor,home.night,data.decor):farmArt()
+$('world').innerHTML=loc<3?interior(data.wall,data.floor,home.night,data.decor):farmArt()
 $('objects').innerHTML=draw(data,chosen)
 $('night').innerHTML=icon(home.night?'sun':'moon')
 $('cook').hidden=loc!==2
+$('board').hidden=loc!==0;$('board').textContent='✎ 留言板'+(home.notes?.length?' · '+home.notes.length:'')
+if($('modal').open&&$('pinwall'))refreshBoard()
 $('hint').hidden=loc>=3||data.wall!==-1||data.floor!==-1||Object.keys(data).length>3
 $('hint').textContent='从下方选择墙面和地板，开始布置'+scenes[loc]
 $('nav').querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('on',i===loc);let n=Object.values(session?.members||{}).filter(p=>p.loc===i).length;b.querySelector('small').textContent=n?'+'+n:''})
@@ -707,7 +947,7 @@ if($('modal').open&&$('bagview'))warehouse()
 if($('modal').open&&$('menuview'))menu()
 }
 function visit(n){
-loc=n;data=home.rooms[n]||{};resetPlayer();me.x=loc<3?163:-128;me.y=loc<3?18:165
+loc=n;data=home.rooms[n]||{};resetPlayer();me.x=loc<3?163:loc===4?38:-128;me.y=loc<3?18:loc===4?211:165
 tab=loc<3&&(data.wall<0||data.floor<0)?5:0;mode=data.wall<0?'wall':'floor'
 $('list').scrollLeft=0;$('app').classList.remove('fold');$('modal').close();catalog();render();session?.move();score()
 }
@@ -727,8 +967,8 @@ else if(until(p)>now()){effect('leaf');toast(foods[p[0]]+' · 还需'+duration(u
 else{effect('pick');issue({op:'pick',i:n,old:p},foods[p[0]]+' ×2 已放入仓库')}
 }
 function collect(i){
-if(home.animals[i]>now())return toast('还需'+duration(home.animals[i]-now()))
-effect('pick');issue({op:'animal',i},foods[i+6]+' ×1 已入库')
+if(home.animals[i]>now())return toast((i?'奶牛正在吃草':'小鸡在散步')+' · 再过'+duration(home.animals[i]-now())+'来看看')
+effect('pick');issue({op:'animal',i},(i?'发现了鲜牛奶！':'发现了一枚鸡蛋！')+' 已放进仓库')
 }
 function fieldCatalog(){
 let ripe=home.plots.slice((loc-3)*6,(loc-2)*6).filter(p=>p&&until(p)<=now()).length
@@ -737,8 +977,8 @@ $('fold').onclick=()=>$('app').classList.toggle('fold')
 $('seeds').onclick=()=>{tab=0;choose('');$('list').scrollLeft=0}
 $('gardenEdit').onclick=()=>{tab=6;choose('');$('list').scrollLeft=0}
 if(tab===6)return itemCards()
-$('list').innerHTML=foods.map((name,i)=>i<6||loc===4?`<button class="card ${seed===i?'on':''}" data-seed="${i}"><span class="food">${glyph[i]}</span>${name}<small>${i<6?duration(minutes[i]*60000):home.animals[i-6]<=now()?'点击领取':duration(home.animals[i-6]-now())}</small></button>`:'').join('')
-$('list').querySelectorAll('button').forEach(b=>b.onclick=()=>{let i=+b.dataset.seed;if(i>=6)return collect(i-6);seed=i;effect('leaf');$('world').innerHTML=farmArt();fieldCatalog();toast('点一块空地种下'+foods[i])})
+$('list').innerHTML=foods.map((name,i)=>i<6?`<button class="card ${seed===i?'on':''}" data-seed="${i}"><span class="food">${glyph[i]}</span>${name}<small>${duration(minutes[i]*60000)}</small></button>`:'').join('')
+$('list').querySelectorAll('button').forEach(b=>b.onclick=()=>{let i=+b.dataset.seed;seed=i;effect('leaf');$('world').innerHTML=farmArt();fieldCatalog();toast('点一块空地种下'+foods[i])})
 }
 function houseCatalog(){
 let n=data[mode],names=mode==='wall'?['奶油','蜜桃','薄荷','晴空','香芋','杏子']:['原木','枫木','白橡','胡桃','浅灰','蜂蜜']
@@ -757,7 +997,7 @@ $('confirmLoad').onclick=()=>{home=d;if(look){Object.assign(me,dress(look));me.n
 }
 function help(){
 let old=readLocal('cloud-room-home-v2')
-modal('玩法与存档',`<p>点空地移动小人。选「装修」添加墙面、地板和墙饰，拖动家具来布置房间。每个场景的物品不同。点右上角的小人按钮换装。</p><hr><p>在花园或农场选种，点地块播种。成熟后再点一次收获。去农场捡鸡蛋、取牛奶，在厨房点「做饭」摆好灶台和餐桌。按提示备菜、烹饪和摆盘，再选空位上桌。点击摆好菜的餐桌可以享用或入库。</p><hr><p>联机时共享小屋和仓库会在线保存，任何持码者都可以随时进入。离开前请等到「已同步」。单人存档仅保存在本机，清理浏览器前请先导出。</p>${session?.count?'':`<a id="export" download="云朵小屋-${new Date().toISOString().slice(0,10)}.json" class="pill primary" href="data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify({...home,avatar:{...dress(me),name:me.name}}))}">导出小屋存档</a>`}${session?'<small>结束联机后才能导入存档。</small>':`<button id="pickfile" class="pill">导入小屋存档</button><input id="file" hidden type="file" accept=".json,application/json">${old?'<button id="old" class="pill">恢复旧版客厅</button>':''}`}`)
+modal('玩法与存档',`<p>点空地移动小人。选「装修」添加墙面、地板和墙饰，拖动家具来布置房间。每个场景的物品不同。点右上角的小人按钮换装。</p><hr><p>在花园或农场选种，点地块播种。成熟后再点一次收获。在厨房点「做饭」摆好灶台和餐桌。拖动厨具备菜、烹饪，把食物装盘后拖到餐桌上。点击摆好菜的餐桌可以享用或入库。</p><hr><p>联机时共享小屋和仓库会在线保存，任何持码者都可以随时进入。离开前请等到「已同步」。单人存档仅保存在本机，清理浏览器前请先导出。</p>${session?.count?'':`<a id="export" download="云朵小屋-${new Date().toISOString().slice(0,10)}.json" class="pill primary" href="data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify({...home,avatar:{...dress(me),name:me.name}}))}">导出小屋存档</a>`}${session?'<small>结束联机后才能导入存档。</small>':`<button id="pickfile" class="pill">导入小屋存档</button><input id="file" hidden type="file" accept=".json,application/json">${old?'<button id="old" class="pill">恢复旧版客厅</button>':''}`}`)
 if(!session){
 $('pickfile').onclick=()=>$('file').click()
 $('file').onchange=async e=>{try{let f=e.target.files[0];if(!f||f.size>50000)throw Error();restore(JSON.parse(await f.text()))}catch{toast('请选择有效的小屋 JSON 存档')}}
@@ -819,14 +1059,16 @@ s.connect(filter);filter.connect(amp);amp.connect(fx);s.start(t)
 function effect(k){
 if(!ctx||!fxOn)return
 let t=ctx.currentTime+.006,hit=(f,d=.14,v=.21,g=f,delay=0,type='sine')=>tone(fx,f,t+delay,d,v,type,g)
-if(k==='chop'){noise(t,.056,.26,2600);hit(315,.087,.22,92)}
+if(k===60||k===61||k===62||k===64){[293.66,440,554].forEach((f,i)=>hit(f*(k===62?.75:1),.26,.13,undefined,i*.11,'triangle'))}
+else if(k===59){noise(t,.35,.17,2000);hit(172,.1,.12)}
+else if(k==='chop'){noise(t,.056,.26,2600);hit(315,.087,.22,92)}
 else if(k==='pour'||k===25||k===40||k===46){noise(t,.4,.18,3300);for(let i=0;i<5;i++)hit(430+i*87,.1,.09,650+i*117,i*.055)}
 else if(k==='stir'){noise(t,.17,.21,4200);hit(730,.14,.065,520)}
 else if([26,28,24,50].includes(k)){[349,523,659].forEach((f,i)=>hit(f*(k===26?1:1.5),.44,.12,f*(k===26?1:1.5),.09*i,'triangle'))}
 else if([23,41,43,53].includes(k)){hit(1280,.29,.12);hit(1730,.16,.052,1510,.06)}
 else if(k===4){hit(530,.21,.12,890,0,'triangle');hit(835,.39,.14,435,.104,'triangle')}
-else if([6,11,15,18,33,45,49,51,57,'leaf','soil'].includes(k)){noise(t,.19,.22,2300);noise(t+.08,.159,.23,4350);if(k==='soil')hit(135,.19,.27,54)}
-else if([0,3,7,9,12,16,31,34,36,44].includes(k)){noise(t,.28,.39,525+k*42);hit(128+k*3,.24,.2,56)}
+else if([6,11,15,18,33,45,49,51,57,58,69,'leaf','soil'].includes(k)){noise(t,.19,.22,2300);noise(t+.08,.159,.23,4350);if(k==='soil')hit(135,.19,.27,54)}
+else if([0,3,7,9,12,16,31,34,36,44,66].includes(k)){noise(t,.28,.39,525+k*42);hit(128+k*3,.24,.2,56)}
 else if(k===20||k==='sizzle'){noise(t,k===20?.35:.74,.18,5430);hit(783,.41,.13);hit(1321,.18,.08,1330,.06);if(k==='sizzle')for(let i=0;i<7;i++)hit(340+i*57,.13,.082,820,.1*i)}
 else if([21,32,37,38,39,42,56].includes(k)||k==='drawer'||k===22||k===2){noise(t,.25,.24,800);hit(211,.12,.17,98);hit(132,.18,.24,75,.19)}
 else if(k===8||k===19){hit(480,.17,.14,923);hit(914,.15,.11,590,.086)}
@@ -921,7 +1163,7 @@ navCounts();people();showStatus()
 async function receive(str){
 try{
 let a=await open(str)
-if(stopped||session!==s||!a||a.id===id||typeof a.id!=='string'||!/^[a-f0-9]{16}$/.test(a.id)||typeof a.name!=='string'||!Number.isSafeInteger(a.n)||!int(a.loc,0,4)||!int(a.x,-360,360)||!int(a.y,-360,360))return
+if(stopped||session!==s||!a||a.id===id||typeof a.id!=='string'||!/^[a-f0-9]{16}$/.test(a.id)||typeof a.name!=='string'||!Number.isSafeInteger(a.n)||!int(a.loc,0,4)||!int(a.x,-460,460)||!int(a.y,-460,460))return
 if(a.t==='bye'){delete s.members[a.id];refresh();return}
 if(!s.members[a.id]&&Object.keys(s.members).length>=24)return
 let m=s.members[a.id]??={},fresh=!m.time
@@ -1021,5 +1263,6 @@ function invitation(){let c=location.hash.slice(1).toUpperCase();if(validCode(c)
 window.addEventListener('hashchange',invitation)
 invitation()
 
-catalog();render();setZoom(1);setInterval(()=>{if(loc>2&&!drag){let focused=document.activeElement?.closest?.(".plot"),n=focused?.dataset?.plot,an=focused?.dataset?.animal;$('world').innerHTML=farmArt();fieldCatalog();if(focused)document.querySelector(n!=null?"[data-plot=\""+n+"\"]":"[data-animal=\""+an+"\"]")?.focus({preventScroll:true})}},10000)
+$('board').onclick=board;
+catalog();render();setZoom(1);setInterval(()=>{if(loc>2&&!drag&&!document.querySelector?.(".pet:active")){let focused=document.activeElement?.closest?.(".plot"),n=focused?.dataset?.plot,an=focused?.dataset?.animal;$('world').innerHTML=farmArt();fieldCatalog();if(focused)document.querySelector(n!=null?"[data-plot=\""+n+"\"]":"[data-animal=\""+an+"\"]")?.focus({preventScroll:true})}},10000)
 </script></body></html>
