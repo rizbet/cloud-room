@@ -71,6 +71,43 @@ main{--head:0px}#app header{padding:5px 7px}#app header .round{height:33px;min-h
 }
 #modal{overscroll-behavior:contain}#modal .msg{font-size:14px;line-height:1.3}#nav button small:empty{display:none}
 @media(min-width:1251px){#nav{left:45%}}@media(max-width:420px){#nav button{gap:2px;padding-inline:6px}#app header .pill{gap:2px}.row{gap:3px}}
+
+.gardening #objects{pointer-events:none;opacity:.65}.outdoor:not(.gardening) #world .plot{pointer-events:none}
+@media(min-width:960px) and (min-aspect-ratio:13/10){.lounge #stage{transform:scale(1.09)}}
+#modal:has(#kitchenPlay),#modal:has(#fitting){width:min(500px,94vw);padding:20px}
+#fitting{display:grid;grid-template-columns:45% 52%;align-items:center;gap:3%;margin:10px 0}
+#mirror{background:radial-gradient(ellipse,#fffdeb 35%,#fae6c6);border-radius:24px;display:flex;justify-content:center}
+#mirror svg{max-height:clamp(115px,23vh,218px);width:100%}
+#nick{margin:5px 0 10px;min-height:38px}
+.parts,#steps{display:flex;gap:6px;margin:9px auto;align-items:center;justify-content:space-between}
+.parts button,#steps b,.soft{border-radius:14px;padding:9px 5px;background:#f7e9d8;font-size:14px;flex:1 1 auto;min-height:37px;text-align:center}
+.parts .selected,#steps b.current,.soft:hover,.parts button:hover{background:#ffd999;color:#723e33;box-shadow:inset 0 0 0 2px #eba466}
+#parts{border-bottom:1px dashed #e0c6ac;padding-bottom:9px}
+#parts button{font-size:16px}
+.styleRow .parts{justify-content:start;margin:4px auto 7px;flex-wrap:wrap}
+.styleRow button.swatch{flex:0 0 clamp(24px,7vw,38px);min-height:0;aspect-ratio:1;border-radius:50%;border:2px solid #66321a19}
+.styleRow .selected.swatch{box-shadow:0 0 0 2px #78463a;border-color:white}
+#shuffle{padding:8px 14px;background:#d7ebcc}
+#guide{text-align:center;line-height:1.45;margin:13px 0;font-weight:bold}
+#bench{display:block;width:100%;max-height:31dvh;cursor:pointer;background:linear-gradient(#ffebca,#fff2d9);border-radius:20px;touch-action:none;user-select:none}
+#actions .parts{margin:12px auto}#actions button{min-height:42px}
+#kitchenPlay small{text-align:center}#actions button:disabled{opacity:.5;cursor:default}
+@keyframes bob{50%{transform:translateY(-2.6px)}}
+@keyframes blink{0%,89%,96%,100%{transform:scaleY(1)}93%{transform:scaleY(.04)}}
+@keyframes pace{0%,100%{transform:rotate(-20deg) translateY(-3px)}50%{transform:rotate(20deg)}}
+@keyframes peck{0%,61%,100%{transform:rotate(0)}76%,89%{transform:rotate(22deg) translateY(9px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes chop{0%{transform:translateY(42px)}100%{transform:translateY(0)}}
+@keyframes steam{to{opacity:.05;transform:translateY(-20px)}}
+.blinker,.leg,.arm,.tail{transform-box:fill-box;transform-origin:center}
+.sway{animation:bob 2.2s ease-in-out infinite}
+.blinker{animation:blink 4.2s infinite}
+.walking .leg,.walking .arm,.tail{transform-origin:top center;animation:pace .54s ease-in-out infinite}
+.walking .l1{animation-delay:-.27s}.walking .sway{animation-duration:.27s}
+.peck{transform-origin:0 -34px;animation:peck 4.6s infinite}.pet .tail{animation-duration:1.1s}
+.spin{animation:spin 9s linear infinite}.knife{animation:chop .18s ease-out}.steam{animation:steam 1s infinite}.flame{animation:bob .22s infinite}
+@media(max-width:440px){#modal:has(#kitchenPlay),#modal:has(#fitting){padding:15px}.parts button,#steps b{font-size:13px;padding-inline:4px}.parts{gap:5px}#tabs small{font-size:11px}.styleRow button.swatch{flex-basis:min(8vw,32px)}}
+@media(prefers-reduced-motion:reduce){.sway,.blinker,.walking .leg,.walking .arm,.tail,.peck,.spin,.knife,.steam,.flame{animation:none}}
 </style></head><body><main id="app"><svg id="clouds" viewBox="0 0 1500 900" preserveAspectRatio="xMidYMid slice"></svg>
 <header><div id="brand"><svg id="logo" viewBox="0 0 80 70" stroke="#814e39" stroke-width="3" stroke-linejoin="round"></svg><div><h1>云朵小屋</h1><div id="state">我的小屋</div></div></div>
 <div class="row"><button id="avatar" class="pill round" title="我的小人">🧑🏻</button><button id="sound" class="pill round" title="声音设置">♫</button><button class="pill round" id="info" title="玩法说明" data-i="help"></button><button class="pill round" id="snap" title="拍照" data-i="camera"></button><button class="pill" id="bag">仓库</button><button class="pill primary" id="invite" data-i="people">一起玩</button></div></header><nav id="nav" aria-label="切换场景"></nav>
@@ -120,11 +157,11 @@ let base=box(0,0,-33,490,490,33,'#ca855d',4)+plane(-245,-245,0,R(0,0,490,490,flo
 return (f>=0?T(500,471,base):blueprint())+(w<0?"":wallart+rep(2,i=>T(i?924:76,241,R(-9,-5,18,244,wood,4)+R(-6,-1,5,233,'#ffdcab',2,no)))+T(500,30,R(-8,-6,16,236,wood,4)+R(-6,-2,5,226,'#ffdca9',2,no)))
 }
 
-const isMat=k=>k===3||k===16
+const isMat=k=>k===3||k===16||k===31||k===44
 function draw(data,selected){
 return Object.entries(data).filter(([id,v])=>v&&typeof v==='object').sort(([,a],[,b])=>((isMat(b.k)-isMat(a.k))*2000)||a.x+a.y-b.x-b.y||b.k-a.k).map(([id,{x,y,m,k,c}])=>{
-let [px,py]=pt(x,y),def=items[k],pick=id===selected
-return G(`translate(${500+px} ${471+py}) scale(${m?-1:1} 1)`,(isMat(k)?'':E(0,3,def[4]*.34,Math.min(29,def[6]*.32),'#873e26',no+' opacity=".17"'))+(pick?plane(0,0,0,R(-def[5]/2-5,-def[6]/2-5,def[5]+10,def[6]+10,'#ffffff55',8,'stroke="white" stroke-width="5" stroke-dasharray="9 6"')):'')+T(0,k===8&&Object.values(data).some(a=>a?.k===12&&Math.hypot(x-a.x,y-a.y)<22)?-18:0,def[3](c)),`data-id="${id}" class="obj${pick?' pick':''}"`)
+let size=ratio(),[px,py]=pt(x*size,y*size),def=items[k],pick=id===selected
+return G(`translate(${500+px} ${471+py}) scale(${m?-size:size} ${size})`,(isMat(k)?'':E(0,3,def[4]*.34,Math.min(29,def[6]*.32),'#873e26',no+' opacity=".17"'))+(pick?plane(0,0,0,R(-def[5]/2-5,-def[6]/2-5,def[5]+10,def[6]+10,'#ffffff55',8,'stroke="white" stroke-width="5" stroke-dasharray="9 6"')):'')+T(0,k===8&&Object.values(data).some(a=>a?.k===12&&Math.hypot(x-a.x,y-a.y)<22)?-18:0,def[3](c)+(k===23&&loc===2?tableFood(id):"")),`data-id="${id}" class="obj${pick?' pick':''}"`)
 }).join('')
 }
 const svgattrs='xmlns="http://www.w3.org/2000/svg" stroke="#83513d" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6"'
@@ -138,14 +175,6 @@ function stove(c){return box(0,0,0,115,70,84,c,4)+box(0,0,84,121,76,10,milk,4)+f
 items.push(['小灶台',0,'#8fc3b8',stove,195,120,77],['冰箱',0,'#a7d3d8',c=>box(0,0,0,79,72,155,c,6)+front(-40,37,155,R(0,0,80,58,c,5)+R(0,59,80,96,c,5)+R(9,26,6,23,milk)+R(9,66,6,28,milk)+flower(49,30,1.4)),225,80,73],['床头柜',0,wood,c=>box(0,0,0,66,55,54,c)+front(-30,28,52,rep(2,i=>R(0,i*25,60,23,shade(c,14))+E(30,11+i*25,3,3,milk)))+at(0,0,54,pot(0,0,.65)),146,66,55])
 const names3=['客厅','卧室','厨房','花园','农场']
 function label(x,y,s,c=ink,size=17){return `<text x="${x}" y="${y}" text-anchor="middle" font-family="system-ui,sans-serif" font-size="${size}" font-weight="700" fill="${c}" stroke="none">${s}</text>`}
-function person(p,self){
-let c=clothes[p.color],h=hairstyles[p.hair],title=clean(p.name)+(self?' · 我':''),w=title.length*16+24
-return T(500+.866*(p.x-p.y),471+.43*(p.x+p.y),E(0,0,28,10,'#633d352b',no)+R(-16,-19,13,19,'#845441',6)+R(3,-19,13,19,'#845441',6)+E(-19,-27,7,11,'#ffdfbd')+E(19,-27,7,11,'#ffdfbd')+R(-19,-45,38,33,c,13)+flower(0,-25,.8)+E(0,-63,33,33,h)+E(0,-57,29,25,'#ffe2c5')+P('M-30 -61Q-32 -92 0 -92Q30 -92 31 -60Q16 -62 11 -75Q7 -65 -10 -64L-7 -72Q-19 -61 -30 -61',h)+E(-11,-55,2.7,4,'#47302c',no)+E(11,-55,2.7,4,'#47302c',no)+E(-19,-48,5,3,rose,no)+E(19,-48,5,3,rose,no)+line('M-4 -48Q0 -43 4 -48',ink,2)+R(-34,-89,68,12,c,6)+P('M-28 -89Q-21 -119 0 -113Q28 -111 28 -89Z',c)+flower(15,-94,.95)+R(-w/2,-147,w,28,self?'#fffbe9':c,14,'stroke="white" stroke-width="2"')+label(0,-127,title,'#50352c'),.85)}
-function people(){
-let peers=Object.values(session?.members||{}).filter(p=>p.loc===loc&&p.x!=null)
-let all=[me,...peers]
-$('cursors').innerHTML=all.map((p,i)=>{let count=all.slice(0,i).filter(q=>Math.hypot(q.x-p.x,q.y-p.y)<45).length;return T(count*55,0,person(p,!i))}).join('')
-}
 function farmArt(){
 let farm=loc===4
 let ground=box(0,0,-31,490,490,31,'#ad7445',5)+plane(-245,-245,0,R(0,0,490,490,farm?'#c1cf77':'#95cf8d',6)+rep(100,i=>T(12+i*197%465,9+i*83%461,i%5?line('M-4 -5L0 0L2 -5','#72ac67',2):flower(0,0,.9,[milk,rose,gold][i%3]))))
@@ -159,23 +188,95 @@ let tile=box(0,0,0,114,103,11,'#c48451')+plane(-52,-46,12,R(0,0,104,92,'#925832'
 let plant=p?rep(3,j=>T((j-1)*42,j===1?-32:-11,leaves(0,0,big?1.13:.54)+(big?label(0,-2,glyph[p[0]],ink,ripe?34:18):'')))+R(-55,-89,110,29,ripe?'#fff2ac':milk,13)+label(0,-68,ripe?'收获 ×2':duration(left)):E(0,-12,19,14,'#ffefcd')+line('M-8 -12H8M0 -19V-5',ink,3)
 return at(-76+123*(i%3),-23+124*Math.floor(i/3),0,G('',tile+plant,`data-plot="${n}" role="button" tabindex="0" aria-label="第${i+1}块地，${p?foods[p[0]]+duration(left):'播种'+foods[seed]}" class="plot"`))
 })
-let stock=farm?rep(2,i=>at(14+i*102,-160,0,G('',E(0,0,39,15,'#73513433',no)+label(0,-5,i?'🐄':'🐓',ink,68)+R(-47,-103,94,27,milk,12)+label(0,-83,home.animals[i]<=now()?(i?'取牛奶':'捡鸡蛋'):duration(home.animals[i]-now()),ink,16),`data-animal="${i}" role="button" tabindex="0" aria-label="${i?'取牛奶':'捡鸡蛋'}" class="plot"`))):at(-31,-155,0,pot(0,0,1.6,milk))+at(53,-151,0,pot(0,0,1.3,rose))+at(-166,18,0,pot(0,0,1.36,milk))
+let stock=farm?livestock():at(-31,-155,0,pot(0,0,1.6,milk))+at(53,-151,0,pot(0,0,1.3,rose))+at(-166,18,0,pot(0,0,1.36,milk))
 return T(500,471,ground+fence+back+stock+beds)
 }
 
 
+const ratio=()=>loc===0?490/720:1
+function roundTable(c){
+return rep(4,i=>box(i%2?56:-56,i<2?-31:31,0,12,12,68,shade(c,-17),2))+box(0,0,62,152,98,12,c,6)+plane(0,0,74,R(-74,-16,148,32,'#f8e8cb',2)+rep(3,j=>E(46*(j-1),0,21,21,'#f5c693','stroke-width="1.5"')))
+}
+function lowCabinet(c){
+return legs(136,48,13,ink)+box(0,0,10,146,52,42,c)+box(0,0,52,151,55,7,shade(c,7),2)+front(-69,27,48,rep(3,i=>R(i*46,0,46,34,shade(c,i===1?-5:11),2)+R(i*46+17,7,12,3,milk,1)))
+}
+function tv(c){
+return lowCabinet(c)+box(0,-2,59,37,15,8,'#5d4740')+box(0,-5,66,132,8,79,'#494355',2)+front(-62,0,140,R(0,0,124,70,'#87cfdf')+E(89,20,11,11,'#fff2a1',no)+P('M1 64L40 19L73 52L99 31L123 58V69H1Z','#689f8c',no)+P('M0 57Q35 39 64 60Q99 47 124 57V69H0Z','#bfdd8a',no)+R(8,9,31,6,'#ebfbfc',3,no))
+}
+function tank(c){
+return lowCabinet(c)+box(0,0,59,127,47,64,'#7fcedb')+front(-60,25,119,R(0,0,120,55,'#b7f1ed',1)+T(20,58,leaves(0,0,.67))+T(97,55,leaves(0,0,.55))+rep(2,i=>T(40+39*i,16+14*i,G('',E(0,0,12,7,i?gold:rose)+P('M-11 0L-21 -7V7Z',i?gold:rose)+E(6,-1,1,1,ink),'class="minnow"')))+rep(3,i=>E(54+i*5,23-i*7,2,2,'white',no)))+box(0,0,123,131,48,6,c,2)
+}
+function piano(c){
+return box(0,-13,0,144,43,112,c)+box(0,0,109,151,57,7,shade(c,5))+front(-61,9,95,R(0,0,122,24,shade(c,-9))+R(45,8,32,5,gold))+box(0,21,48,148,38,11,c)+plane(-66,9,60,rep(18,i=>R(i*7.3,0,7.3,29,milk,1,'stroke-width="1.1"'))+rep(17,i=>[2,6].includes(i%7)?'':R(i*7.3+5,0,4.5,17,'#403945',.6,no)))+rep(2,i=>box(i?67:-67,30,0,13,14,50,c,2))+at(30,-8,118,pot(0,0,.6))
+}
+function basket(c){return E(0,-13,38,14,c)+rep(5,i=>E(i*13-27,-22-(i%2)*12,11,12,[rose,gold,sage,rose,gold][i]))+P('M-39 -19Q0 0 39 -19Q33 2 0 2Q-31 2 -39 -19Z',c)}
+function radio(c){return box(0,0,0,70,36,41,c)+front(-30,19,37,E(16,16,13,13,'#886557')+rep(4,i=>line(`M7 ${9+i*4}h18`,milk,1))+R(34,5,24,8,milk)+E(42,23,5,5,ink)+E(54,23,4,4,gold))+line('M8 -43l12 -33',ink,3)+E(20,-76,3,3,ink)}
+function swing(c){return E(0,0,40,15,wood)+line('M28 -4Q79 -143 0 -154V-119',ink,6)+E(0,-74,48,63,wood)+E(0,-69,42,53,milk)+E(0,-37,38,17,c)+cushion(0,-65,.95,c,1)}
+function arch(c){return E(0,0,30,10,wood)+R(-33,-139,66,138,c,32)+R(-26,-131,52,122,'#d4eef4',26)+line('M-14 -87l16 -24M-8 -65l24 -34','#fff',6)}
+function cactusShelf(c){return legs(115,40,55,c)+box(0,0,44,130,49,9,c)+at(-40,0,54,pot(0,0,.8,milk))+at(37,0,54,pot(0,0,.75,rose))+at(0,0,54,pot(0,0,1.05,gold))}
+function beanbag(c){return E(0,-30,58,32,shade(c,-18))+P('M-56 -34Q-46 -75 0 -89Q49 -94 55 -30Q4 9 -56 -34Z',c)+E(0,-44,35,13,shade(c,-13))+cushion(5,-64,.69,milk)}
+function blossoms(c){return plane(0,0,0,rep(9,i=>G(`rotate(${i*40})`,E(0,-90,50,57,c,no)))+E(0,0,100,100,c,no)+E(0,0,57,57,gold)+flower(0,0,3.1))}
+function rack(c){return box(0,0,0,108,43,116,c)+front(-48,22,110,R(0,0,96,102,shade(c,-27))+rep(3,j=>T(0,34*j,rep(3,i=>R(i*32,0,32,34,[milk,blue,rose,gold,sage][(i+j*2)%5],3)+R(i*32+11,10,10,4,wood,2)))))+at(24,0,116,bear(.7))}
+function lounger(c){return sofa(c,230)}
+function globe(c){return E(0,-4,27,8,wood)+R(-4,-42,8,38,wood)+E(0,-60,34,34,c)+P('M-30 -70Q-18 -91 3 -89L9 -78L-4 -65L5 -55L-9 -45L-11 -59Z M15 -63L33 -59L23 -39L12 -38Z',sage,no)+P('M-29 -91A42 42 0 0 0 26 -29','none','stroke="#b06b41" stroke-width="5"')}
+items.push(['长餐桌',0,wood,roundTable,234,152,98],['影院电视柜',0,wood,tv,203,150,57],['海洋鱼缸',2,'#bc875c',tank,204,151,56],['立式钢琴',0,'#845747',piano,210,150,78],['水果篮',2,wood,basket,97,72,53],['收音机',2,'#d98672',radio,110,70,36],['藤编吊椅',0,'#88c7bc',swing,195,94,100],['落地镜',1,wood,arch,173,72,41],['花朵地垫',1,'#fff6de',blossoms,306,294,294],['三层斗柜',0,wood,rack,193,108,46],['绿植花架',3,wood,cactusShelf,175,130,54],['懒人沙发',0,'#98b8d5',beanbag,139,96,94],['地球仪',2,blue,globe,123,64,64],['三人沙发',0,'#94c1a4',lounger,300,232,88],['原木矮柜',0,wood,lowCabinet,205,151,56])
+const thumbOffsets=[36,70,60,66,23,30,74,67,0,72,54,42,45,46,29],thumbSizes=[199,204,186,221,65,116,186,163,161,204,169,112,125,225,130]
+
+
+function wardrobe(c){return box(0,0,0,127,59,166,c)+box(0,0,166,137,64,8,shade(c,10))+front(-60,31,160,rep(2,i=>R(i*60,0,58,150,shade(c,21),5)+R(5+i*60,6,48,103,milk,18)+E(52+i*12,84,3,5,gold)+flower(29+i*60,46,1.25,rose)))}
+function counter(c){return box(0,0,0,123,68,73,c)+front(-57,35,69,rep(2,i=>R(58*i,0,56,62,shade(c,20))+R(58*i+14,8,28,4,wood)))+box(0,0,73,131,73,7,milk)}
+function dining(c){return legs(48,44,43,wood)+box(0,0,41,57,51,9,c)+box(0,-22,50,56,6,48,c)+front(-23,-18,93,flower(23,19,1))}
+function kettle(c){return E(0,-4,25,7,wood)+E(0,-21,26,19,c)+P('M-17 -23L-33 -39H-42L-22 -12Z',c)+line('M21 -13Q48 -37 20 -30',ink,5)+R(-18,-42,36,8,milk)+E(0,-46,5,4,gold)}
+function fountain(c){return E(0,-8,58,24,c)+E(0,-16,56,20,blue)+R(-8,-60,16,43,c)+E(0,-52,33,12,c)+E(0,-56,30,9,blue)+rep(4,i=>line(`M0 -56q${i%2?-15:15} ${-46+i*9} ${i%2?-21:21} 0`,'#def8fb',3))+line('M-23 -54v34M19 -54v30','#e2fbff',4)}
+function windmill(c){return P('M-28 0L-15 -114H15L28 0Z',milk)+R(-9,-31,18,30,wood,8)+P('M-30 -107L0 -142L30 -107Z',c)+T(0,-96,G('',rep(4,i=>G(`rotate(${90*i})`,P('M0 -7V-60H16L8 -9Z',c)+line('M0 -58V0',ink,3)))+E(0,0,9,9,gold),'class="spin"'))}
+function hay(c){return box(0,0,0,75,58,42,c)+rep(2,i=>box(-19+i*38,0,0,6,59,44,wood,1))+rep(4,i=>line(`M-21 ${-58+i*5}l11 5`,milk))}
+function cart(c){return box(0,0,21,81,47,28,c)+at(0,0,50,leaves(0,0,1.2)+flower(-12,-9,1.1,rose)+flower(15,-12,1.2,gold))+rep(2,i=>at(26*i-13,28,16,E(0,0,14,16,ink)+E(0,0,6,7,milk)))+line('M36 -25L68 -49',wood,7)}
+function lemon(c){return tree(c)+rep(5,i=>E(-23+13*i,-76-i%2*27,7,10,gold))}
+items.push(
+['双门衣柜',0,'#d9a17f',wardrobe,215,137,64],
+['梳妆台',0,'#ecadab',c=>table(c,2)+at(-10,-20,69,R(-30,-68,60,74,c,24)+R(-24,-62,48,61,'#c8ebef',20)+line('M-12 -19L12 -39',milk,4)),182,110,68],
+['洗菜池',0,'#9bc6bb',c=>counter(c)+plane(-39,-22,81,R(0,0,78,44,blue,9)+R(4,4,70,36,'#c1e4f2',8))+at(0,-25,80,line('M0 0V-24Q0 -46 -18 -34V-23',ink,7)),196,131,73],
+['餐椅',0,'#f6b377',dining,132,57,51],
+['料理台',0,sage,c=>counter(c)+box(0,0,80,74,38,5,wood)+at(0,0,86,label(0,0,'🥕',ink,33)),193,131,73],
+['搪瓷茶壶',2,'#e9776d',kettle,98,67,42],
+['格纹厨房垫',1,'#ebb888',c=>plane(0,0,1,R(-74,-35,148,70,c,8)+rep(7,i=>R(-66+20*i,-34,10,68,'#fff9db66',0,no))+rep(3,i=>R(-73,-28+i*20,146,10,'#fff9db66',0,no))),232,148,70],
+['香草盆',3,sage,c=>pot(0,0,1,milk)+rep(6,i=>E(-22+i*9,-31-13*Math.sin(i*.67),7,15,c)),90,51,47],
+['许愿喷泉',0,'#b0bfcf',fountain,150,83,83],
+['花车',0,rose,cart,145,81,47],
+['花园长椅',0,wood,c=>legs(101,35,38,ink)+box(0,0,36,114,43,9,c)+rep(2,i=>box(0,-20,46+19*i,114,6,17,c)),168,114,43],
+['柠檬树',3,sage,lemon,163,83,78],
+['小风车',0,'#eb8d76',windmill,196,62,56],
+['金色草垛',0,gold,hay,156,77,59],
+['饲料槽',0,wood,c=>box(0,0,0,99,49,36,c)+box(0,0,36,89,39,4,gold)+rep(5,i=>at(-29+i*14,0,41,E(0,-3,6,4,milk))),157,99,49],
+['鲜奶桶',0,blue,c=>R(-21,-51,42,51,c,12)+R(-15,-62,30,16,c)+R(-19,-66,38,8,milk)+flower(0,-25,1.2),99,44,44],
+['棉花云灯',1,'#fff3ab',c=>E(0,0,30,8,wood)+R(-4,-50,8,50,wood)+T(-29,-43,P('M0 0Q-25 -1 -14 -24Q-9 -32 1 -30Q20 -64 43 -37Q75 -43 68 -22Q98 -18 77 0Z',c)+flower(29,-18,.8,rose)),131,70,46],
+['小夜星',2,gold,c=>E(0,-5,22,7,wood)+P('M0 -61L9 -43L29 -40L15 -25L18 -6L0 -15L-18 -6L-15 -25L-29 -40L-9 -43Z',c),91,53,34],
+['杂志架',2,wood,c=>box(0,0,0,77,40,29,c)+rep(4,i=>box(-25+17*i,0,26,13,32,21+i%2*9,[sage,milk,rose,blue][i])),132,77,40],
+['橄榄树',3,sage,c=>pot(0,0,1.4,wood)+R(-4,-106,8,68,wood)+rep(5,i=>E(-30+i*15,-87-28*Math.sin(i*.8),14,25,c)),154,70,64])
+thumbOffsets.push(87,65,52,50,47,25,0,31,42,38,41,82,79,21,23,33,44,32,29,64)
+thumbSizes.push(240,201,212,164,192,87,108,98,135,126,161,214,199,119,121,91,125,88,126,174)
+const collections=[
+[36,24,0,1,26,29,34,37,25,5,31,3,12,28,4,54,56,33,6,15,57],
+[9,38,39,22,10,7,2,32,30,14,16,8,17,19,35,55,18,11],
+[20,23,21,41,40,42,43,27,44,45,13],
+[46,47,48,49],[50,51,52,53]]
+
+
 const scenes=['客厅','卧室','厨房','花园','农场'],foods=['胡萝卜','番茄','玉米','南瓜','土豆','草莓','鸡蛋','牛奶'],glyph=['🥕','🍅','🌽','🎃','🥔','🍓','🥚','🥛'],minutes=[30,60,120,360,90,240,60,120],recipes=[['🍮','鲜奶布丁',[6,7]],['🍳','番茄炒蛋',[1,6]],['🍲','田园浓汤',[0,4,2]],['🥣','南瓜奶羹',[3,7]],['🍨','草莓冰淇淋',[5,7]],['🥗','双色沙拉',[0,1]],['🥞','玉米饼',[2,6]],['🥔','香烤土豆',[4]]]
-const key='cloud-room-home-v3',blank=()=>({wall:-1,floor:-1,decor:0}),init=()=>({night:0,rooms:[blank(),blank(),blank()],plots:Array(12).fill(null),pantry:Array(16).fill(0),animals:[0,0]})
+const key='cloud-room-home-v3',blank=()=>({wall:-1,floor:-1,decor:0}),init=()=>({night:0,rooms:[blank(),blank(),blank(),blank(),blank()],served:[null,null,null],plots:Array(12).fill(null),pantry:Array(16).fill(0),animals:[0,0]})
 const int=(n,a,b)=>Number.isInteger(n)&&n>=a&&n<=b,isID=id=>/^[ab][a-f0-9]{1,16}$/.test(id)
 function validEdit(id,v){
 if(id==='wall'||id==='floor')return int(v,-1,5)
 if(id==='decor')return int(v,0,15)
-return isID(id)&&(v===null||(v&&Object.keys(v).length===5&&int(v.k,0,items.length-1)&&int(v.m,0,1)&&int(v.x,-240,240)&&int(v.y,-240,240)&&typeof v.c==='string'&&/^#[0-9a-f]{6}$/i.test(v.c)))
+return isID(id)&&(v===null||(v&&Object.keys(v).length===5&&int(v.k,0,items.length-1)&&int(v.m,0,1)&&int(v.x,-360,360)&&int(v.y,-360,360)&&typeof v.c==='string'&&/^#[0-9a-f]{6}$/i.test(v.c)))
 }
 const vector=(a,n,fn)=>Array.isArray(a)&&a.length===n&&a.every(fn),stamp=t=>int(t,0,9999999999999)
-function validRoom(d){return d&&Object.keys(d).length===5&&int(d.night,0,1)&&vector(d.rooms,3,v=>v&&Object.keys(v).length<=63&&['wall','floor','decor'].every(k=>validEdit(k,v[k]))&&Object.entries(v).every(([i,o])=>o!==null&&validEdit(i,o)))&&vector(d.plots,12,v=>v===null||Array.isArray(v)&&v.length===2&&int(v[0],0,5)&&stamp(v[1]))&&vector(d.pantry,16,n=>int(n,0,999999))&&vector(d.animals,2,stamp)}
+function validRoom(d){return d&&Object.keys(d).length===6&&vector(d.served,3,a=>a===null||Array.isArray(a)&&a.length===4&&int(a[0],0,7)&&int(a[1],0,2)&&int(a[2],0,2)&&int(a[3],0,5))&&(!d.served.some(Boolean)||tableID(d))&&int(d.night,0,1)&&vector(d.rooms,5,(v,i)=>v&&Object.keys(v).length<=limit(i)+3&&['wall','floor','decor'].every(k=>validEdit(k,v[k]))&&Object.entries(v).every(([i,o])=>o!==null&&validEdit(i,o)))&&vector(d.plots,12,v=>v===null||Array.isArray(v)&&v.length===2&&int(v[0],0,5)&&stamp(v[1]))&&vector(d.pantry,16,n=>int(n,0,999999))&&vector(d.animals,2,stamp)}
 function readLocal(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}}
-function getHome(){let d=readLocal(key);return validRoom(d)?d:init()}
+function upgrade(d){if(d?.rooms?.length===3&&Array.isArray(d.rooms)&&d.served===undefined)return {...d,rooms:[...d.rooms,blank(),blank()],served:[null,null,null]};return d}
+function tableID(d){return Object.keys(d?.rooms?.[2]||{}).find(id=>d.rooms[2][id]?.k===23)}
+function limit(i){return i===0?90:i<3?60:16}
+function getHome(){let d=upgrade(readLocal(key));return validRoom(d)?d:init()}
 const clothes=['#ef8e75','#85b3e3','#8fc987','#be98dd','#ffca56','#70c8c4'],hairstyles=['#573529','#a06440','#312e41','#f4bc78']
 const clean=s=>String(s||'').replace(/[^\u4e00-\u9fffA-Za-z0-9_]/g,'').slice(0,8),clamp=(v,l,h)=>Math.max(l,Math.min(h,v))
 let home=getHome(),loc=0,data=home.rooms[0],tab=5,chosen='',drag=null,historyBack=[],future=[],session=null,zoom=1,pan=[0,0],stored=true,seed=0,mode='wall',delta=0,pre=readLocal(key+'-avatar')
@@ -184,15 +285,20 @@ const uid=()=>Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>x.toString
 const same=(a,b)=>JSON.stringify(a??null)===JSON.stringify(b??null)
 const now=()=>Date.now()+delta,until=p=>p[1]+minutes[p[0]]*60000
 function duration(t){let m=Math.ceil(t/60000);return t<=0?'可收获':m>=60?Math.floor(m/60)+'小时'+(m%60?m%60+'分':''):m+'分钟'}
-function persist(){if(session&&!session.host)return;try{localStorage.setItem(key,JSON.stringify(home));stored=true}catch{stored=false}}
+function persist(){if(session)return;try{localStorage.setItem(key,JSON.stringify(home));stored=true}catch{stored=false}}
 function stoveReady(d){return Object.values(d.rooms[2]).some(o=>o?.k===20)}
 function act(d,a,t=Date.now()){
 if(!a||typeof a!=='object')return '操作无效'
 let {op,i,k,id,v,old}=a
-if(op==='edit'&&int(i,0,2)&&typeof id==='string'&&validEdit(id,v)){
+if(op==='edit'&&int(i,0,4)&&typeof id==='string'&&validEdit(id,v)){
 let r=d.rooms[i]
 if(!same(r[id],old))return '好友已修改这件物品，请重新选择'
-if(v&&isID(id)&&!r[id]&&Object.keys(r).length>=63)return '每个房间最多摆放 60 件物品'
+if(isID(id)){
+if(v&&!r[id]&&Object.keys(r).length>=limit(i)+3)return '这里最多可以摆放 '+limit(i)+' 件物品'
+if(i===2&&v?.k===23&&tableID(d)&&tableID(d)!==id)return '厨房已有一张共享餐桌'
+if(i===2&&r[id]?.k===23&&v?.k!==23&&d.served.some(Boolean))return '桌上还有食物，先享用或收进仓库吧'
+if(i!==0&&v&&(Math.abs(v.x)>240||Math.abs(v.y)>240))return '超出房间范围'
+}
 if(v===null)delete r[id];else r[id]=v
 }else if(op==='night'&&int(v,0,1))d.night=v
 else if(op==='plant'&&int(i,0,11)&&int(k,0,5)){
@@ -207,20 +313,26 @@ d.pantry[p[0]]+=2;d.plots[i]=null
 if(d.animals[i]>t)return '还没准备好'
 if(d.pantry[i+6]>=999999)return '仓库已满'
 d.animals[i]=t+minutes[i+6]*60000;d.pantry[6+i]++
-}else if(op==='cook'&&int(i,0,recipes.length-1)){
+}else if(op==='serve'&&int(i,0,7)&&int(a.slot,0,2)&&int(a.plate,0,2)&&int(a.garnish,0,2)&&int(a.pos,0,5)){
 if(!stoveReady(d))return '请先在厨房放置灶台'
+if(!tableID(d))return '请先在厨房放置餐桌'
+if(d.served[a.slot])return '这里已经放了菜，请另选位置'
 let needs=recipes[i][2]
 if(needs.some(k=>d.pantry[k]<1))return '仓库食材不足'
-if(d.pantry[i+8]>=999999)return '仓库已满'
 for(let k of needs)d.pantry[k]--
-d.pantry[i+8]++
+d.served[a.slot]=[i,a.plate,a.garnish,a.pos]
+}else if((op==='dine'||op==='pack')&&int(i,0,2)){
+let meal=d.served[i]
+if(!meal||!same(old,meal))return '这份菜已经被取走了'
+if(op==='pack'){if(d.pantry[meal[0]+8]>=999999)return '仓库已满';d.pantry[meal[0]+8]++}
+d.served[i]=null
 }else if(op==='eat'&&int(i,8,15)&&d.pantry[i]>0)d.pantry[i]--
 else return '无法完成操作，请稍后再试'
 return ''
 }
 function issue(a,note=''){
 if(session&&!session.ready){toast('正在连接，请稍后再试');render();return false}
-if(session&&!session.host)return session.command(a,note)
+if(session)return session.command(a,note)
 let why=act(home,a);if(why){toast(why);render();return false}
 persist();session?.publish();render();if(note)toast(note);return true
 }
@@ -245,7 +357,10 @@ function modal(title,html){$('title').textContent=title;$('contents').innerHTML=
 $('close').onclick=()=>$('modal').close()
 function choose(id){chosen=id;$('palette').hidden=true;render()}
 function fit(a){
-let it=items[a.k],w=240-it[a.m?6:5]/2,h=240-it[a.m?5:6]/2
+let it=items[a.k],w=(loc===0?355:240)-it[a.m?6:5]/2,h=(loc===0?355:240)-it[a.m?5:6]/2
+if(loc>=3){let x=clamp(a.x,-w,w),y=clamp(a.y,-h,h)
+if(x>-155&&y>-111&&y<180){if(x< -96)x=-Math.min(185,w);else y=y>38?Math.min(198,h):-Math.min(153,h)}
+return {...a,x:Math.round(x),y:Math.round(y)}}
 return {...a,x:Math.round(clamp(a.x,-w,w)),y:Math.round(clamp(a.y,-h,h))}
 }
 function undo(back){
@@ -253,12 +368,12 @@ if(session&&!session.ready)return
 let from=back?historyBack:future,to=back?future:historyBack
 let a=from.pop();if(!a)return
 if(!same(data[a.id],back?a.v:a.old)){toast('这件物品已被其他玩家修改');render();return}
-to.push(a);change(a.id,back?a.old:a.v,false)
+change(a.id,back?a.old:a.v,false);if(same(data[a.id],back?a.old:a.v))to.push(a);else from.push(a);buttons()
 }
 $('undo').onclick=()=>undo(true);$('redo').onclick=()=>undo(false)
 function add(k,copy){
 if(session&&!session.ready)return toast('等联机成功后再摆放')
-effect(k);let a=copy?{...copy,x:copy.x+48,y:copy.y-40}:{x:k===20?-80:70,y:k===20?-172:125,k,m:0,c:items[k][2]}
+effect(k);let a=copy?{...copy,x:copy.x+48,y:copy.y-40}:{x:k===20?-80:loc>=3?-175:k===23?37:70,y:k===20?-172:loc>=3?55:k===23?68:125,k,m:0,c:items[k][2]}
 for(let j=0;j<16;j++){a=fit(a);if(!Object.values(data).some(o=>o?.k===k&&Math.hypot(o.x-a.x,o.y-a.y)<35))break;a.x=(j%4-1.5)*72;a.y=130-76*Math.floor(j/4)}
 chosen='b'+uid();$('palette').hidden=true;change(chosen,a)
 }
@@ -276,16 +391,18 @@ $('night').onclick=()=>issue({op:'night',v:1-home.night})
 function setZoom(k){zoom=clamp(k,1,2);if(zoom===1)pan=[0,0];$('stage').style.scale=zoom;$('stage').style.translate=pan.join('px ')+'px';$('plus').disabled=zoom>=2;$('minus').disabled=zoom<=1}
 $('plus').onclick=()=>setZoom(zoom+.25);$('minus').onclick=()=>setZoom(zoom-.25)
 function catalog(){if(loc>=3)return fieldCatalog()
+let cats=['全部','家具','软装','摆件','绿植','装修']
 
-$('tabs').innerHTML=['全部','家具','软装','摆件','绿植','装修'].map((s,i)=>`<button class="${i===tab?'on':''}">${icon(['all','couch','lamp','cat','plant','paint'][i])}${s}</button>`).join('')+`<button id="fold" title="展开或折叠">${icon('down')}</button>`
+$('tabs').innerHTML=cats.map((s,i)=>`<button class="${i===tab?'on':''}">${icon(['all','couch','lamp','cat','plant','paint'][i])}${s}</button>`).join('')+`<button id="fold" title="展开或折叠">${icon('down')}</button>`
 $('tabs').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{if(i===6)return $('app').classList.toggle('fold');tab=i;$('app').classList.remove('fold');$('list').scrollLeft=0;choose('');if(tab!==5)catalog()})
-if(tab===5)return houseCatalog();$('list').innerHTML=items.map(([name,cat,c,art,size],i)=>{
-if(tab!==0&&tab!==cat+1)return ''
-let h=[47,21,81,0,18,82,80,46,36,30,42,43,12,19,38,48,0,32,37,19,65,76,45][i]
-let v=Math.max(size*.71,[169,107,242,160,70,207,197,157,92,239,170,122,60,103,99,117,168,110,95,82,172,200,135][i])
+if(tab===5)return houseCatalog();itemCards()}
+function itemCards(){$('list').innerHTML=collections[loc].map(i=>{let [name,cat,c,art,size]=items[i]
+if(loc<3&&tab!==0&&tab!==cat+1)return ''
+let h=[47,21,81,0,18,82,80,46,36,30,42,43,12,19,38,48,0,32,37,19,65,76,45][i]??thumbOffsets[i-23]
+let v=Math.max(size*.71,[169,107,242,160,70,207,197,157,92,239,170,122,60,103,99,117,168,110,95,82,172,200,135][i]??thumbSizes[i-23])
 return `<button class="card" data-n="${i}"><svg ${svgattrs} viewBox="${-v*.695} ${-v/2-h} ${v*1.39} ${v}">${art(c)}</svg>${name}</button>`
 }).join('')
-$('list').querySelectorAll('button').forEach(b=>b.onclick=()=>{let i=+b.dataset.n;if(tab===5)change(i<6?'wall':'floor',i%6);else add(i)})
+$('list').querySelectorAll('button').forEach(b=>b.onclick=()=>{let i=+b.dataset.n;add(i)})
 }
 $('list').onwheel=e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){$('list').scrollLeft+=e.deltaY;e.preventDefault()}}
 function tendField(e){
@@ -314,11 +431,11 @@ let [x,y]=coords(e)
 let a=drag;if(!a||e.pointerId!==a.point)return
 if(!a.id){let b=$('scene').getBoundingClientRect(),w=b.width*(zoom-1)/2,h=b.height*(zoom-1)/2;pan=[clamp(a.pan[0]+e.clientX-a.sx,-w,w),clamp(a.pan[1]+e.clientY-a.sy,-h,h)];setZoom(zoom);return}
 if(!same(data[a.id],a.old))return
-let u=(x-a.x)/1.732,v=(y-a.y)/.86
+let u=(x-a.x)/1.732/ratio(),v=(y-a.y)/.86/ratio()
 a.next=fit({...a.old,x:a.old.x+u+v,y:a.old.y-u+v})
 $('objects').innerHTML=draw({...data,[a.id]:a.next},a.id)
 }
-$('scene').onpointerup=e=>{let a=drag;if(!a||e.pointerId!==a.point)return;drag=null;if(!a.id&&Math.hypot(e.clientX-a.sx,e.clientY-a.sy)<8){let u=(a.x-500)/1.732,v=(a.y-471)/.86;if(Math.max(Math.abs(u+v),Math.abs(v-u))<245){me.x=Math.round(clamp(u+v,-214,214));me.y=Math.round(clamp(v-u,-214,214));people();session?.move();effect("step")}return}if(a.next&&same(data[a.id],a.old))change(a.id,a.next);else render()}
+$('scene').onpointerup=e=>{let a=drag;if(!a||e.pointerId!==a.point)return;drag=null;if(!a.id&&Math.hypot(e.clientX-a.sx,e.clientY-a.sy)<8){let u=(a.x-500)/1.732,v=(a.y-471)/.86;if(Math.max(Math.abs(u+v),Math.abs(v-u))<245){me.x=Math.round(clamp(u+v,-214,214)/ratio());me.y=Math.round(clamp(v-u,-214,214)/ratio());people();session?.move();effect("step")}return}if(loc===2&&data[a.id]?.k===23&&home.served.some(Boolean)&&Math.hypot(e.clientX-a.sx,e.clientY-a.sy)<6){render();return menu()}if(a.next&&same(data[a.id],a.old))change(a.id,a.next);else render()}
 $('scene').onpointercancel=()=>{drag=null;render()}
 document.onkeydown=e=>{
 if($('modal').open)return
@@ -337,19 +454,245 @@ pic.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg ${svgattrs}
 }
 
 
+const skins=['#ffe2c5','#ffe9db','#f3bc8a','#d99b70','#af724c','#865034'],tints=['#477199','#845441','#874766','#74af83','#df8066','#fff0cd','#47405c','#d2a4ef'],hues=['蜜桃','海蓝','森林','香芋','柠檬','薄荷'],lookMax={shape:2,face:3,skin:5,cut:4,hat:3,shirt:3,pants:3,shoe:3,trouser:7,sole:7,hair:3,color:5}
+function dress(o){
+let p={}
+for(let [k,n] of Object.entries(lookMax))p[k]=int(o?.[k],0,n)?o[k]:k==='sole'?1:0
+return p
+}
+function doll(p){
+let c=clothes[p.color],h=hairstyles[p.hair],skin=skins[p.skin],denim=tints[p.trouser],boot=tints[p.sole]
+let twin=rep(2,i=>G(i?'scale(-1 1)':'',E(31,-88,12,14,h)+P('M30 -87Q54 -72 35 -50Q28 -63 30 -87Z',h)+flower(32,-85,.72)))
+let back=[E(0,-78,34,34,h),twin+E(0,-78,34,34,h),R(-34,-105,68,67,h,26),E(0,-80,33,34,h)+E(0,-113,18,15,h),E(0,-82,34,32,h)][p.cut]
+let hair=[P('M-31 -73Q-34 -109 0 -110Q30 -109 32 -73Q16 -76 11 -88Q7 -78 -10 -77L-7 -85Q-19 -75 -31 -73',h),P('M-31 -73Q-32 -109 0 -110Q32 -109 31 -73L14 -80L6 -90L-5 -79L-22 -80Z',h),P('M-30 -66Q-38 -105 -5 -110Q35 -113 31 -68Q17 -76 6 -90Q-3 -75 -30 -66Z',h),P('M-31 -72Q-25 -114 3 -106Q32 -106 30 -72Q18 -73 5 -92Q-10 -76 -31 -72Z',h),rep(6,i=>E(-26+i*10.4,-90+Math.pow(i-2.5,2),10,12,h))][p.cut]
+let hat=[R(-35,-100,70,11,c,6)+P('M-30 -100Q-27 -128 0 -126Q28 -125 30 -100Z',c)+flower(16,-104,.93),'',E(0,-99,44,10,gold)+P('M-29 -100Q-26 -126 0 -125Q26 -126 29 -100Z','#ffe39a')+R(-28,-108,56,7,c)+flower(-20,-105,1),rep(2,i=>T(i?18:-18,-118,E(0,0,8,20,milk)+E(0,0,4,14,rose,no)))+R(-30,-107,60,9,milk,4)][p.hat]
+let eyes=rep(2,i=>T(i?11:-11,-69,p.face===1?line('M-5 1Q0 -6 5 1',ink,3):E(0,0,p.face===3?4:3,4.8,'#402d35',no)+E(1,-2,1.15,1.3,'white',no)))
+let face=rep(2,i=>E(i?30:-30,-64,5.5,7,skin))+(p.shape===2?R(-28,-97,56,52,skin,19):E(0,-72,p.shape===1?26:30,p.shape===1?28:26,skin))+G('',eyes,'class="blinker"')+E(-19,-61,5,3,rose,no)+E(19,-61,5,3,rose,no)+(p.face===2?E(-12,-69,10,9,'none')+E(12,-69,10,9,'none')+line('M-2 -70h4',ink):'')+(p.face===3?E(0,-59,3,3,rose):p.face===1?P('M-6 -61H6Q0 -49 -6 -61Z',rose):line('M-4 -60Q0 -55 4 -60',ink,2))
+let legs4=rep(2,i=>G('',T(i?9:-9,0,R(-6,-28,12,23,skin,5)+R(-8,-29,16,p.pants===1?13:21,denim,4)+(p.pants===2?R(-9,-16,18,9,denim,1):'')+([R(-8,-9,18,11,boot,5)+line('M-7 0H9',milk,2),R(-7,-14,15,14,boot)+R(-7,-8,19,10,boot,4),R(-9,-10,19,12,boot,5)+flower(0,-8,.47),R(-8,-7,18,8,boot,4)+line('M-5 -8L4 -4',milk,2)][p.shoe])),`class="leg l${i}"`))
+let arms=rep(2,i=>G('',T(i?20:-20,0,E(0,-30,6,6,skin)+R(-6,-48,12,p.shirt===0?11:17,c,6)),`class="arm l${1-i}"`))
+let top4=R(-18,-52,36,26,c,7)+[flower(0,-37,.88),R(-18,-50,36,9,shade(c,-24),4)+line('M-5 -44v8M5 -44v8',milk,2)+R(-10,-35,20,7,shade(c,-19)),rep(3,i=>R(-16,-44+i*6,32,3,milk,1,no)),R(-11,-52,22,25,milk,2)+line('M0 -46v18',ink,1)+P('M0 -43l-8 -5v9Zm0 0l8 -5v9Z',gold)][p.shirt]+(p.pants===3?P('M-16 -29H16L23 -15H-23Z',denim):'')
+return legs4+G('',back+arms+top4+face+hair+hat,'class="sway"')
+}
+function person(p,self){
+let title=clean(p.name)+(self?' · 我':''),w=title.length*16+24
+return E(0,0,27,8,'#633d352b',no)+G('',doll(dress(p)),'class="body"')+R(-w/2,-172,w,28,self?'#fffbe9':clothes[p.color],14,'stroke="white" stroke-width="2"')+label(0,-152,title,'#50352c')
+}
+const walkers=new Map()
+function people(){
+let all=[me,...Object.values(session?.members||{}).filter(p=>p.loc===loc&&p.x!=null)]
+let views=all.map((p,i)=>{
+let offset=all.slice(0,i).filter(q=>Math.hypot(q.x-p.x,q.y-p.y)<52).length
+let x=500+.866*(p.x-p.y)*ratio()+offset*55,y=471+.43*(p.x+p.y)*ratio()
+let prev=walkers.get(p)
+if(!prev||prev.loc!==loc){prev?.el?.remove();prev={x,y,loc}}
+let move=prev.x!==x||prev.y!==y,body=JSON.stringify(dress(p))+clean(p.name)
+if(prev.body!==body||!prev.el){prev.body=body;prev.html=person(p,i===0)}
+if(move){prev.tx=x;prev.ty=y}
+walkers.set(p,prev)
+return {p,w:prev,x,y,body}
+})
+for(let [p,w] of walkers)if(!all.includes(p)){w.el?.remove();walkers.delete(p)}
+let layer=$('cursors')
+if(!document.createElementNS){layer.innerHTML=views.map(({w,x,y})=>T(x,y,w.html,.82)).join('');return}
+for(let {x,y,w} of views){
+if(!w.el){w.el=document.createElementNS('http://www.w3.org/2000/svg','g');layer.append(w.el)}
+if(!w.el.isConnected)layer.append(w.el)
+if(w.display!==w.body){w.el.innerHTML=w.html;w.display=w.body}
+if(x!==w.toX||y!==w.toY){
+w.toX=x;w.toY=y;w.side=x<w.x?-1:1
+w.el.querySelector('.body').setAttribute('transform',`scale(${w.side} 1)`)
+}
+place(w)
+}
+}
+function place(w){w.el.setAttribute('transform',`translate(${w.x} ${w.y}) scale(${loc===0?.76:.84})`)}
+let lastFrame=0
+function animateWorld(ms){
+requestAnimationFrame(animateWorld)
+if(ms-lastFrame<30||document.hidden)return
+let dt=Math.min(75,ms-lastFrame)/1000;lastFrame=ms
+for(let w of walkers.values()){
+if(!w.el)continue
+let dx=w.toX-w.x,dy=w.toY-w.y,len=Math.hypot(dx,dy),speed=dt*217
+if(len>.4){
+let a=Math.min(speed/len,1)
+w.x+=dx*a;w.y+=dy*a;place(w);w.el.classList.add('walking')
+}else w.el.classList.remove('walking')
+}
+if(loc===4)roam()
+}
+function saveMe(){try{localStorage.setItem(key+'-avatar',JSON.stringify({...dress(me),name:me.name}))}catch{}}
+function avatar(){
+let p={...dress(me),name:me.name},part=0
+let sections=[
+[['shape','脸型',['圆脸','鹅蛋脸','方圆脸']],['face','表情',['微笑','弯弯眼','圆眼镜','惊喜']],['skin','肤色',skins]],
+[['cut','发型',['短发','双马尾','披肩发','丸子头','小卷发']],['hair','发色',hairstyles],['hat','头饰',['毛线帽','不戴帽子','草帽','兔耳朵']]],
+[['shirt','上衣',['雏菊衫','卫衣','条纹衫','领结衫']],['color','上衣颜色',clothes]],
+[['pants','下装',['长裤','短裤','阔腿裤','百褶裙']],['trouser','下装颜色',tints]],
+[['shoe','鞋子',['运动鞋','短靴','小花鞋','凉鞋']],['sole','鞋子颜色',tints]]]
+modal('我的衣橱',`<div id="fitting"><div id="mirror"></div><div><label>昵称<input id="nick" maxlength="8" value="${clean(me.name)}"></label><button class="soft" id="shuffle">随机搭配</button></div></div><div class="parts" id="parts">${['脸','头发','衣服','裤子','鞋子'].map(t=>`<button>${t}</button>`).join('')}</div><div id="looks"></div><button id="wear" class="pill primary">保存造型</button>`)
+function preview(){
+$('mirror').innerHTML=`<svg ${svgattrs} viewBox="-73 -151 146 165"><g class="walking">${E(0,0,28,7,'#3d484c24',no)+doll(p)}</g></svg>`
+$('parts').querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('selected',part===i);b.onclick=()=>{part=i;preview()}})
+$('looks').innerHTML=sections[part].map(([k,title,opts])=>`<div class="styleRow"><small>${title}</small><div class="parts">${opts.map((t,i)=>`<button data-prop="${k}" data-opt="${i}" aria-pressed="${i===p[k]}" class="${i===p[k]?'selected ':''}${t.startsWith('#')?'swatch':''}" ${t.startsWith('#')?`style="background:${t}" aria-label="${title} ${i+1}"`:''}>${t.startsWith('#')?'':t}</button>`).join('')}</div></div>`).join('')
+$('looks').querySelectorAll('button').forEach(b=>b.onclick=()=>{p[b.dataset.prop]=+b.dataset.opt;preview()})
+}
+preview()
+$('shuffle').onclick=()=>{for(let [k,n] of Object.entries(lookMax))p[k]=Math.floor(Math.random()*(n+1));preview()}
+$('wear').onclick=()=>{Object.assign(me,dress(p));me.name=clean($('nick').value)||me.name;saveMe();$('modal').close();session?.move();people();toast('新造型已保存')}
+}
+$('avatar').onclick=avatar
+
+
+function petPose(i){
+let t=now()/(i?5600:3580),path=i?[[-42,-165],[37,-120],[105,-153],[54,-178],[-20,-132]]:[[-192,-52],[-174,33],[-182,128],[-207,81],[-192,12]]
+let j=Math.floor(t)%path.length,[x,y]=path[j],[u,v]=path[(j+1)%path.length],a=Math.min(1,t%1*1.42),b=a*a*(3-2*a)
+return [...pt(x+(u-x)*b,y+(v-y)*b),u-v>x-y?1:-1,a<1]
+}
+function chicken(){
+return rep(2,i=>G('',T(i?8:-8,0,line('M0 -23V-3L7 0M0 -3L-3 1','#be7638',4)),`class="leg l${i}"`))+P('M-18 -28Q-50 -44 -34 -56Q-21 -48 -14 -39Z',gold)+E(-3,-29,28,22,milk)+E(-10,-30,14,10,'#ffc574')+G('',E(17,-65,6,9,rose)+E(9,-61,7,7,rose)+E(21,-40,5,10,rose)+P('M29 -54L45 -48L29 -43Z',gold)+E(18,-51,16,15,milk)+E(23,-53,3,4,ink,no)+E(17,-47,4,3,rose,no),'class="peck"')
+}
+function cow(){
+return G('',P('M-36 -46Q-59 -60 -55 -24','none','stroke-width="4"')+E(-55,-23,5,8,ink),'class="tail"')+rep(4,i=>G('',T((i<2?-29:16)+i%2*12,0,R(-6,-30,12,28,milk,5)+R(-6,-8,13,8,'#715348')),`class="leg l${[1,0,0,1][i]}"`))+E(-17,-22,16,10,rose)+R(-43,-61,84,45,'#fff8e7',19)+P('M-37 -52Q-31 -62 -11 -60Q-4 -43 -17 -37Q-40 -34 -37 -52Z M2 -17Q-3 -38 18 -32L24 -17Z','#72554a',no)+G('',rep(2,i=>T(i?54:15,-69,E(0,2,12,7,'#9d715b')+P('M-4 1L1 -15Q13 -1 4 3Z',gold)))+R(11,-75,49,44,'#fffbeb',18)+E(24,-61,10,12,'#906452',no)+E(34,-40,24,12,'#f6b599')+rep(2,i=>E(25+i*20,-59,3,4,ink,no)+E(28+i*13,-41,2,3,ink,no)),'class="peck"')
+}
+function livestock(){return rep(2,i=>{
+let [x,y,d,walk]=petPose(i),s=i?'取牛奶':'捡鸡蛋',left=home.animals[i]-now()
+return G(`translate(${x} ${y})`,E(0,0,i?51:34,12,'#534c2b30',no)+G(`scale(${d} 1)`,i?cow():chicken(),`id="animalBody${i}" class="${walk?'walking':''}"`)+R(-50,-119,100,29,left>0?milk:'#fff1a9',14)+label(0,-99,left>0?duration(left):s,ink,16),`data-animal="${i}" role="button" tabindex="0" aria-label="${s}" class="plot pet" id="animal${i}"`)
+})}
+function roam(){
+for(let i=0;i<2;i++){
+let a=$('animal'+i),b=$('animalBody'+i)
+if(!a||!b||a.matches(':hover,:focus'))continue
+let [x,y,d,walk]=petPose(i)
+a.setAttribute('transform',`translate(${x} ${y})`)
+b.setAttribute('transform',`scale(${d} 1)`);b.classList.toggle('walking',walk)
+}}
+
+
+const china=['#fff7dd','#c0e7ea','#f3c6d7'],herb=['🌿','🌼','🍃']
+function platter([dish,plate,garnish,pos]){
+let a=pos*Math.PI/3
+return E(0,5,90,57,shade(china[plate],-31))+E(0,0,90,57,china[plate])+E(0,0,76,46,'#fffbea','stroke="#dcbc86" stroke-width="2"')+rep(12,i=>E(82*Math.cos(i*Math.PI/6),51*Math.sin(i*Math.PI/6),3,2,'#bf8860',no))+(dish<0?label(0,9,'＋',wood,32):label(0,23,recipes[dish][0],ink,71))+(pos<0?'':label(Math.cos(a)*52,Math.sin(a)*32+9,herb[garnish],ink,26))
+}
+function tableFood(id){
+return id!==tableID(home)?'':home.served.map((a,i)=>a?at(46*(i-1),0,78,T(0,0,platter(a),.238)):'').join('')
+}
+function menu(){
+let stove=stoveReady(home),table=tableID(home),available=home.served.includes(null)
+modal('小屋厨房',`<div id="menuview">${!stove?'<button class="pill primary" id="install">放置小灶台</button>':''}${!table?'<button class="pill primary" id="dining">放置长餐桌</button>':''}
+${home.served.some(Boolean)?`<b>一起吃饭</b>${home.served.map((a,i)=>a?`<div class="dish"><span>${recipes[a[0]][0]}</span>${recipes[a[0]][1]}<button data-action="dine" data-slot="${i}">享用</button><button data-action="pack" data-slot="${i}">入库</button></div>`:'').join('')}<hr>`:''}
+<small>${!available?'餐桌满啦，先享用或收起一道菜。':'食材旁是库存。每样用一份，上桌才扣除。'}</small>
+${recipes.map(([symbol,name,needs],i)=>`<div class="dish"><span>${symbol}</span><div>${name}<small>${needs.map(k=>`<em class="${home.pantry[k]?'enough':'low'}">${foods[k]} ×${home.pantry[k]}</em>`).join(' ')}</small></div><button ${stove&&table&&available&&needs.every(k=>home.pantry[k])?'':'disabled'} data-dish="${i}">备菜</button></div>`).join('')}
+<small>到农场取鸡蛋和牛奶，就能做第一份布丁。蔬果可在花园和农场种植。</small></div>`)
+for(let [id,k] of [['install',20],['dining',23]])if($(id))$(id).onclick=()=>{$('modal').close();add(k);choose('');menu()}
+$('menuview').querySelectorAll('[data-dish]').forEach(b=>b.onclick=()=>beginDish(+b.dataset.dish))
+$('menuview').querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>{let i=+b.dataset.slot,op=b.dataset.action;effect('eat');issue({op,i,old:home.served[i]},op==='dine'?'好好吃！':'已经放进共享仓库')})
+}
+$('cook').onclick=menu
+function beginDish(i){
+const [symbol,name,needs]=recipes[i],cold=i===4||i===5,level=[0,2,1,0,0,0,1,2][i],fires=['小火','中火','大火'],verb=['搅拌蛋奶','翻炒','熬煮','搅拌浓汤','搅打奶油','拌匀','翻面','翻烤'][i]
+let step=0,index=0,cut=0,heat=-1,stirs=0,plate=0,garnish=0,pos=-1,placed=false,last=0
+modal(symbol+' '+name,`<div id="kitchenPlay"><div id="steps"></div><p id="guide"></p><svg ${svgattrs} id="bench" viewBox="0 0 400 206"></svg><div id="actions"></div><small>每样食材用一份。中途关闭不会消耗食材。</small></div>`)
+$('modal').scrollTop=0
+let bench=$('bench'),actions=$('actions'),guide=$('guide')
+const ptAt=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(bench.getScreenCTM().inverse())
+function controls(group,opts,active){return '<div class="parts">'+opts.map((s,n)=>`<button data-${group}="${n}" class="${n===active?'selected':''}">${s}</button>`).join('')+'</div>'}
+function go(title,fn,disabled=false){
+actions.innerHTML+=`<button class="pill primary" id="advance" ${disabled?'disabled':''}>${title}</button>`
+$('advance').onclick=disabled?null:fn
+}
+function bind(k,fn){actions.querySelectorAll(`[data-${k}]`).forEach(b=>b.onclick=()=>fn(+b.dataset[k]))}
+function redraw(){
+$('steps').innerHTML=['备菜','烹饪','摆盘','上桌'].map((s,j)=>`<b class="${step===j?'current':''}">${j<step?'✓':j+1} ${s}</b>`).join('')
+bench.onpointerdown=bench.onpointermove=bench.onpointerup=null
+actions.innerHTML=''
+;[prep,cook,arrange,finish][step]()
+}
+
+function prep(){
+let k=needs[index],veg=k<6,n=veg?3:2,act=veg?'切一刀':k===6?['敲开蛋壳','打入碗中'][cut]:['倾斜奶瓶','倒入牛奶'][cut]
+guide.textContent=`${foods[k]}（${index+1}/${needs.length}） · `+(veg?'沿虚线点按或向下切':act)
+let board=R(30,31,340,155,'#bc7850',23)+R(30,24,340,154,'#f1bf85',23)+rep(7,j=>line(`M54 ${41+j*20}h292`,'#e6ad70',2))+E(55,99,9,9,milk)
+let color=['#f8873c','#ed6851','#ffca42','#fa9c41','#d49c60','#ec606b'][k]
+if(veg){
+let pieces=rep(4,j=>T(94+j*50-(j<cut?10:0),97+(j<cut?10:0),R(0,-29,49,59,color,k===0?10:18)+E(9,0,9,26,shade(color,24))+rep(3,q=>E(9,-13+q*12,2,3,milk,no))+(j===3?leaves(49,0,.72):'')))
+let knife=T(144+cut*50,56,G('',P('M0 0L65 -35L77 -12L15 22Q2 22 0 0Z','#d9e9ea')+P('M65 -35L110 -56L117 -41L73 -19Z',ink),'class="knife"'))
+bench.innerHTML=board+pieces+rep(3,j=>j<cut?'':line(`M${144+j*50} 54v98`,milk,3).replace('<path','<path stroke-dasharray="5 6"'))+knife+label(68,67,glyph[k],ink,36)
+}else{
+let bowl=T(200,128,P('M-86 0Q-73 59 -30 59H30Q73 59 86 0Z',blue)+E(0,0,86,19,milk)+E(0,0,70,13,k===6?'#fffef5':'#ffda7a',no))
+let egg=cut?P('M130 41Q120 101 176 76L165 65L152 70Z M270 41Q280 101 224 76L235 65L248 70Z',milk)+E(200,91,17,20,gold):E(200,59,29,38,milk)+line('M179 66L190 57L200 71L211 60L221 66',wood,3)
+let jar=T(cut?254:200,63,G(`rotate(${cut?-72:0})`,R(-24,-26,48,64,'#fffdfa',10)+R(-16,-46,32,22,milk)+R(-20,-50,40,10,blue)+flower(0,6,1.35,blue)))+(cut?line('M210 49Q194 70 199 125','#ffffff',9):'')
+bench.innerHTML=bowl+(k===6?egg:jar)
+}
+function chop(){
+effect(veg?'chop':k===6?'soil':'pour')
+if(++cut===n){cut=0;if(++index===needs.length)step=1}
+redraw()
+}
+go(`${act}　${cut+1} / ${n}`,chop)
+let start=null
+bench.onpointerdown=e=>{start=ptAt(e)}
+bench.onpointermove=e=>{if(!start||!e.buttons||!veg)return;let p=ptAt(e);if(p.y-start.y>28&&Math.abs(p.x-144-cut*50)<36){start=null;chop()}}
+bench.onpointerup=e=>{if(!start)return;let p=ptAt(e);start=null;if(!veg||Math.abs(p.x-144-cut*50)<36)chop();else toast('从左往右，沿虚线切下去')}
+}
+function cook(){
+let ready=heat===level
+guide.textContent=cold?(ready?`连续${verb}，也可以在碗里滑动`:(i===4?'先放进冰浴盆':'把食材倒入沙拉碗')):`调到${fires[level]}，再在锅中滑动或点击「${verb}」`
+let stoveArt=R(90,137,220,47,'#b9c6bd',15)+rep(3,j=>E(168+j*32,170,8,8,heat===j?rose:milk))+(heat>=0?rep(6,j=>T(127+j*29,152,G('',P('M0 0Q-25 -5 0 -36Q25 -8 0 0',heat===2?rose:gold),'class="flame"'),.6+heat*.28)):'')+R(274,71,106,22,wood,9)
+let pan=P('M83 84Q96 159 200 151Q304 159 317 84Z',cold?blue:'#5c626c')+E(200,84,117,43,cold?milk:'#48444a')+E(200,84,103,34,stirs>3?'#ffd278':'#f9e7c4')+rep(7,j=>{let a=j*.897+stirs*1.36;return label(200+73*Math.cos(a),92+20*Math.sin(a),stirs>=4?symbol:glyph[needs[j%needs.length]],ink,23)})
+let spoon=T(200+Math.sin(stirs*2)*57,88,G(`rotate(${stirs%2?29:-23})`,R(-5,-91,10,85,wood,5)+E(0,-3,13,20,wood)))+(ready&&!cold?rep(3,j=>T(131+j*59,51,G('',line('M0 0q-12 -10 0 -22t0 -19','white',5),'class="steam"'))):'')
+bench.innerHTML=E(200,169,135,26,'#54311c22',no)+(cold?'':stoveArt)+pan+spoon+R(100,192,200,10,'#f2dbc0',5,no)+R(100,192,stirs*40,10,sage,5,no)
+function stir(){if(!ready)return toast(cold?'请先准备好食材':'先调到'+fires[level]);effect(cold?'pour':'stir');if(++stirs>=5)step=2;redraw()}
+if(cold&&!ready)go(i===4?'放入冰浴盆':'倒入沙拉碗',()=>{heat=level;effect('pour');redraw()})
+else{
+if(!cold)actions.innerHTML=controls('heat',fires,heat)
+go(`${verb}　${stirs} / 5`,stir,!ready)
+bind('heat',n=>{heat=n;effect('sizzle');redraw()})
+bench.onpointerdown=e=>{last=Date.now();stir()}
+bench.onpointermove=e=>{if(!ready||!e.buttons||Date.now()-last<170)return;last=Date.now();stir()}
+}
+}
+
+function arrange(){
+guide.textContent=!placed?'挑个盘子，亲手把菜盛进去':'选装饰，点盘子放在喜欢的位置'
+bench.innerHTML=T(200,101,platter([placed?i:-1,plate,garnish,pos]),1.58)
+actions.innerHTML=controls('plate',['奶油瓷盘','湖蓝瓷盘','樱花瓷盘'],plate)+(placed?controls('herb',['🌿 薄荷','🌼 小花','🍃 嫩叶'],garnish):'')
+function setDish(n){if(!placed)placed=true;else pos=n;effect('pick');redraw()}
+bench.onpointerdown=e=>{let {x,y}=ptAt(e);if(Math.hypot((x-200)/146,(y-101)/95)<=1)setDish((6+Math.round(Math.atan2((y-101)*1.6,x-200)*3/Math.PI))%6)}
+go(!placed?'盛入盘中':pos<0?'点缀在右上方':'摆好啦，去餐桌',()=>{if(pos<0)setDish(5);else{step=3;redraw()}})
+bind('plate',n=>{plate=n;redraw()})
+bind('herb',n=>{garnish=n;redraw()})
+}
+function finish(){
+guide.textContent='选一个空位，把菜端上餐桌'
+bench.innerHTML=R(7,34,386,149,wood,25)+R(7,23,386,149,'#edb880',25)+R(13,65,374,63,milk,3,no)+rep(3,j=>T(79+121*j,97,platter(home.served[j]||[-1,0,0,-1]),.61))
+actions.innerHTML=controls('seat',['左边','中间','右边'],-1)
+function serve(slot){
+if(home.served[slot]){redraw();return toast('这里已经有菜了')}
+if(issue({op:'serve',i,slot,plate,garnish,pos})){effect('pick');$('modal').close();choose('');toast(name+'上桌啦，点餐桌就能享用')}else redraw()
+}
+bind('seat',serve)
+actions.querySelectorAll('[data-seat]').forEach(b=>b.disabled=!!home.served[+b.dataset.seat])
+bench.onpointerdown=e=>serve(clamp(Math.round((ptAt(e).x-79)/121),0,2))
+}
+
+redraw()
+}
+
+
 function showStatus(){
 let s=session,n=s?Object.keys(s.members).length+1:1
-$('state').textContent=!s?(stored?'本机自动保存':'仅本次有效'):s.ready?`${n} 人在线 · ${s.host?'房主':'访客'}`:s.message
+$('state').textContent=!s?(stored?'本机自动保存':'仅本次有效'):s.ready?`${n} 人在线 · ${s.count?'保存中':'已同步'}`:s.message
 $('invite').innerHTML=icon('people')+(s?'房间':'一起玩')
 $('bag').innerHTML=icon('box')+'仓库'+`<b>${home.pantry.reduce((a,b)=>a+b,0)}</b>`
-if($('live')){$('live').textContent=s&&s.ready?`${n} 人在线 · 已连接`:s?.message||'未连接';$('players').textContent=s?[me.name+'（我）',...Object.values(s.members).map(m=>m.name+' · '+scenes[m.loc])].join('、'):''}
+if($('live')){$('live').textContent=s&&s.ready?`${n} 人在线 · ${s.count?'保存中':'已同步'}`:s?.message||'未连接';$('players').textContent=s?[me.name+'（我）',...Object.values(s.members).map(m=>m.name+' · '+scenes[m.loc])].join('、'):''}
 }
 function navCounts(){$('nav').querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('on',i===loc);let n=Object.values(session?.members||{}).filter(p=>p.loc===i).length;b.querySelector('small').textContent=n?'+'+n:''})}
 function render(){
 data=home.rooms[loc]||{}
 let v=data[chosen]
 if(!v){chosen='';$('palette').hidden=true}
-$('app').classList.toggle('editing',!!v);$('app').classList.toggle('night',!!home.night)
+$('app').classList.toggle('lounge',loc===0);$('app').classList.toggle('outdoor',loc>=3);$('app').classList.toggle('gardening',loc>=3&&tab!==6);$('app').classList.toggle('editing',!!v);$('app').classList.toggle('night',!!home.night)
 $('edit').hidden=!v;$('what').textContent=v?items[v.k][0]:''
 $('world').innerHTML=loc<3?room(data.wall,data.floor,home.night,data.decor):farmArt()
 $('objects').innerHTML=draw(data,chosen)
@@ -372,18 +715,11 @@ $('nav').innerHTML=scenes.map((name,i)=>`<button>${['🛋️','🛏️','🍳','
 $('nav').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>visit(i))
 function inventoryCard(i){let n=home.pantry[i];return `<div class="stock"><span>${i<8?glyph[i]:recipes[i-8][0]}</span><div>${i<8?foods[i]:recipes[i-8][1]} × ${n}</div>${i>7&&n?`<button data-eat="${i}">享用</button>`:''}</div>`}
 function warehouse(){
-modal('共享仓库',`<div id="bagview"><p>食材 · 房间里的朋友都能取用</p><div class="stockgrid">${rep(8,inventoryCard)}</div><p>做好的菜</p><div class="stockgrid">${rep(8,i=>home.pantry[i+8]?inventoryCard(i+8):'')||'<small>还没有菜品，去厨房做一道吧。</small>'}</div><button id="toKitchen" class="pill primary">去厨房做饭</button><small>收获和烹饪会自动入库。联机结束后，仓库跟随房主存档。</small></div>`)
+modal('共享仓库',`<div id="bagview"><p>食材 · 房间里的朋友都能取用</p><div class="stockgrid">${rep(8,inventoryCard)}</div><p>做好的菜</p><div class="stockgrid">${rep(8,i=>home.pantry[i+8]?inventoryCard(i+8):'')||'<small>还没有菜品，去厨房做一道吧。</small>'}</div><button id="toKitchen" class="pill primary">去厨房做饭</button><small>收获后自动入库，做好的菜可以从餐桌收进仓库。联机仓库随共享小屋在线保存。</small></div>`)
 $('toKitchen').onclick=()=>{visit(2);menu()}
 $('bagview').querySelectorAll('[data-eat]').forEach(b=>b.onclick=()=>{effect('eat');issue({op:'eat',i:+b.dataset.eat},'享用了一份'+recipes[+b.dataset.eat-8][1])})
 }
 $('bag').onclick=()=>{effect('drawer');warehouse()}
-function menu(){
-let ready=stoveReady(home)
-modal('小屋厨房',`<div id="menuview">${ready?'<small>下方数量为库存，每道菜消耗所列食材各一份，做好的菜自动放进共享仓库。</small>':'<p>厨房还没有灶台，先放一台吧。</p><button class="pill primary" id="install">放置小灶台</button>'}${recipes.map(([symbol,name,needs],i)=>`<div class="dish"><span>${symbol}</span><div>${name}<small>${needs.map(k=>`<em class="${home.pantry[k]?'enough':'low'}">${foods[k]} ×${home.pantry[k]}</em>`).join(' ')}</small></div><button ${ready&&needs.every(k=>home.pantry[k]>0)?'':'disabled'} data-dish="${i}">烹饪</button></div>`).join('')}<small>花园、农场可种植食材。农场里的鸡和牛会提供鸡蛋和牛奶。</small></div>`)
-if($('install'))$('install').onclick=()=>{$('modal').close();add(20)}
-$('menuview').querySelectorAll('[data-dish]').forEach(b=>b.onclick=()=>{let i=+b.dataset.dish;effect('sizzle');issue({op:'cook',i},recipes[i][1]+'已入库')})
-}
-$('cook').onclick=menu
 function plot(n){
 let p=home.plots[n]
 if(!p){effect('soil');issue({op:'plant',i:n,k:seed},`${foods[seed]}已播种，${duration(minutes[seed]*60000)}后成熟`)}
@@ -396,8 +732,11 @@ effect('pick');issue({op:'animal',i},foods[i+6]+' ×1 已入库')
 }
 function fieldCatalog(){
 let ripe=home.plots.slice((loc-3)*6,(loc-2)*6).filter(p=>p&&until(p)<=now()).length
-$('tabs').innerHTML=`<strong>${loc===3?'花园菜圃':'农场田地'}</strong><small>${ripe?'有 '+ripe+' 株成熟，点击收获':'选种后点空地播种 · 离线生长'}</small><button id="fold">${icon('down')}</button>`
+$('tabs').innerHTML=`<button class="${tab===6?'':'on'}" id="seeds">${loc===3?'种菜':'种养'}</button><button id="gardenEdit" class="${tab===6?'on':''}">布置${scenes[loc]}</button><small>${tab===6?'切回后可收获':ripe?'有 '+ripe+' 株成熟，点击收获':'点空地播种'}</small><button id="fold">${icon('down')}</button>`
 $('fold').onclick=()=>$('app').classList.toggle('fold')
+$('seeds').onclick=()=>{tab=0;choose('');$('list').scrollLeft=0}
+$('gardenEdit').onclick=()=>{tab=6;choose('');$('list').scrollLeft=0}
+if(tab===6)return itemCards()
 $('list').innerHTML=foods.map((name,i)=>i<6||loc===4?`<button class="card ${seed===i?'on':''}" data-seed="${i}"><span class="food">${glyph[i]}</span>${name}<small>${i<6?duration(minutes[i]*60000):home.animals[i-6]<=now()?'点击领取':duration(home.animals[i-6]-now())}</small></button>`:'').join('')
 $('list').querySelectorAll('button').forEach(b=>b.onclick=()=>{let i=+b.dataset.seed;if(i>=6)return collect(i-6);seed=i;effect('leaf');$('world').innerHTML=farmArt();fieldCatalog();toast('点一块空地种下'+foods[i])})
 }
@@ -407,23 +746,18 @@ $('list').innerHTML=`<div class="modes">${['墙面','地板','墙饰'].map((s,i)
 $('list').querySelectorAll('.modes button').forEach((b,i)=>b.onclick=()=>{mode=['wall','floor','decor'][i];houseCatalog()})
 $('list').querySelectorAll('[data-num]').forEach(b=>b.onclick=()=>{let i=+b.dataset.num;if(mode==='decor'&&data.wall<0)return toast('先搭好墙面，再挂墙饰');effect(mode==='floor'?1:'drawer');change(mode,mode==='decor'?n^(1<<i):i===6?-1:i);if(mode==='wall'&&data.floor<0&&i<6){mode='floor';houseCatalog()}})
 }
-function avatar(){
-let c=me.color,h=me.hair
-modal('我的小人',`<div id="preview"></div><label>昵称<input id="nick" maxlength="8" value="${clean(me.name)}" placeholder="中英文、数字，最多 8 字"></label><small>衣服颜色</small><div class="colors">${clothes.map(a=>`<button style="background:${a}" aria-label="衣服颜色"></button>`).join('')}</div><small>头发颜色</small><div class="colors">${hairstyles.map(a=>`<button style="background:${a}" aria-label="发色"></button>`).join('')}</div><button class="pill primary" id="wear">换好啦</button><small>点空地移动。好友在其他场景时，地点旁会显示人数。</small>`)
-let drawMe=()=>{$('preview').innerHTML=`<svg ${svgattrs} width="130" height="145" viewBox="435 335 130 145">${person({name:clean($('nick').value),x:0,y:0,color:c,hair:h},true)}</svg>`}
-$('nick').oninput=drawMe;drawMe();$('contents').querySelectorAll('.colors button').forEach((b,i)=>b.onclick=()=>{if(i<6)c=i;else h=i-6;drawMe()})
-$('wear').onclick=()=>{me.name=clean($('nick').value)||me.name;me.color=c;me.hair=h;try{localStorage.setItem(key+'-avatar',JSON.stringify(me))}catch{}$('modal').close();session?.move();people()}
-}
-$('avatar').onclick=avatar
 function restore(d){
+let look=d?.avatar
+if(look){d={...d};delete d.avatar}
+d=upgrade(d)
 if(session)return toast('请结束联机后再恢复')
 if(!validRoom(d))return toast('存档格式不正确')
 modal('恢复存档',`<p>这份存档有 ${d.rooms.reduce((n,r)=>n+Object.keys(r).length-3,0)} 件物品、${d.plots.filter(Boolean).length} 块已种田地。恢复后会替换当前小屋，建议先导出一份备份。</p><button id="confirmLoad" class="pill primary">确认恢复</button><button id="cancelLoad" class="pill">取消</button>`)
-$('confirmLoad').onclick=()=>{home=d;persist();visit(0);toast('存档已恢复')};$('cancelLoad').onclick=help
+$('confirmLoad').onclick=()=>{home=d;if(look){Object.assign(me,dress(look));me.name=clean(look.name)||me.name;saveMe()}persist();visit(0);toast('存档已恢复')};$('cancelLoad').onclick=help
 }
 function help(){
 let old=readLocal('cloud-room-home-v2')
-modal('玩法与存档',`<p>点空地移动小人。选「装修」添加墙面、地板和墙饰，拖动家具来布置房间。点击小人按钮可以换装。</p><hr><p>在花园或农场选种，点地块播种。成熟后再点一次收获。去农场捡鸡蛋、取牛奶，在厨房放好灶台，点「做饭」使用仓库食材。</p><hr><p>联机时保持房主页面打开，朋友会共用同一座小屋和仓库。存档保存在房主的当前浏览器，清理网站数据前请先导出。</p>${session&&!session.host?'':`<a id="export" download="云朵小屋-${new Date().toISOString().slice(0,10)}.json" class="pill primary" href="data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(home))}">导出小屋存档</a>`}${session?'<small>结束联机后才能导入存档。</small>':`<button id="pickfile" class="pill">导入小屋存档</button><input id="file" hidden type="file" accept=".json,application/json">${old?'<button id="old" class="pill">恢复旧版客厅</button>':''}`}`)
+modal('玩法与存档',`<p>点空地移动小人。选「装修」添加墙面、地板和墙饰，拖动家具来布置房间。每个场景的物品不同。点右上角的小人按钮换装。</p><hr><p>在花园或农场选种，点地块播种。成熟后再点一次收获。去农场捡鸡蛋、取牛奶，在厨房点「做饭」摆好灶台和餐桌。按提示备菜、烹饪和摆盘，再选空位上桌。点击摆好菜的餐桌可以享用或入库。</p><hr><p>联机时共享小屋和仓库会在线保存，任何持码者都可以随时进入。离开前请等到「已同步」。单人存档仅保存在本机，清理浏览器前请先导出。</p>${session?.count?'':`<a id="export" download="云朵小屋-${new Date().toISOString().slice(0,10)}.json" class="pill primary" href="data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify({...home,avatar:{...dress(me),name:me.name}}))}">导出小屋存档</a>`}${session?'<small>结束联机后才能导入存档。</small>':`<button id="pickfile" class="pill">导入小屋存档</button><input id="file" hidden type="file" accept=".json,application/json">${old?'<button id="old" class="pill">恢复旧版客厅</button>':''}`}`)
 if(!session){
 $('pickfile').onclick=()=>$('file').click()
 $('file').onchange=async e=>{try{let f=e.target.files[0];if(!f||f.size>50000)throw Error();restore(JSON.parse(await f.text()))}catch{toast('请选择有效的小屋 JSON 存档')}}
@@ -485,11 +819,16 @@ s.connect(filter);filter.connect(amp);amp.connect(fx);s.start(t)
 function effect(k){
 if(!ctx||!fxOn)return
 let t=ctx.currentTime+.006,hit=(f,d=.14,v=.21,g=f,delay=0,type='sine')=>tone(fx,f,t+delay,d,v,type,g)
-if(k===4){hit(530,.21,.12,890,0,'triangle');hit(835,.39,.14,435,.104,'triangle')}
-else if([6,11,15,18,'leaf','soil'].includes(k)){noise(t,.19,.22,2300);noise(t+.08,.159,.23,4350);if(k==='soil')hit(135,.19,.27,54)}
-else if([0,3,7,9,12,16].includes(k)){noise(t,.28,.39,525+k*42);hit(128+k*3,.24,.2,56)}
+if(k==='chop'){noise(t,.056,.26,2600);hit(315,.087,.22,92)}
+else if(k==='pour'||k===25||k===40||k===46){noise(t,.4,.18,3300);for(let i=0;i<5;i++)hit(430+i*87,.1,.09,650+i*117,i*.055)}
+else if(k==='stir'){noise(t,.17,.21,4200);hit(730,.14,.065,520)}
+else if([26,28,24,50].includes(k)){[349,523,659].forEach((f,i)=>hit(f*(k===26?1:1.5),.44,.12,f*(k===26?1:1.5),.09*i,'triangle'))}
+else if([23,41,43,53].includes(k)){hit(1280,.29,.12);hit(1730,.16,.052,1510,.06)}
+else if(k===4){hit(530,.21,.12,890,0,'triangle');hit(835,.39,.14,435,.104,'triangle')}
+else if([6,11,15,18,33,45,49,51,57,'leaf','soil'].includes(k)){noise(t,.19,.22,2300);noise(t+.08,.159,.23,4350);if(k==='soil')hit(135,.19,.27,54)}
+else if([0,3,7,9,12,16,31,34,36,44].includes(k)){noise(t,.28,.39,525+k*42);hit(128+k*3,.24,.2,56)}
 else if(k===20||k==='sizzle'){noise(t,k===20?.35:.74,.18,5430);hit(783,.41,.13);hit(1321,.18,.08,1330,.06);if(k==='sizzle')for(let i=0;i<7;i++)hit(340+i*57,.13,.082,820,.1*i)}
-else if(k===21||k==='drawer'||k===22||k===2){noise(t,.25,.24,800);hit(211,.12,.17,98);hit(132,.18,.24,75,.19)}
+else if([21,32,37,38,39,42,56].includes(k)||k==='drawer'||k===22||k===2){noise(t,.25,.24,800);hit(211,.12,.17,98);hit(132,.18,.24,75,.19)}
 else if(k===8||k===19){hit(480,.17,.14,923);hit(914,.15,.11,590,.086)}
 else if(k===5||k===14){hit(1800,.046,.09);hit(k===5?1046:1318,.55,.11,undefined,.04)}
 else if(k==='pick'||k==='eat'){[523,659,880].forEach((f,i)=>hit(f,.24,.15,f,i*.064))}
@@ -504,6 +843,7 @@ $('fxSwitch').onclick=()=>{fxOn=!fxOn;try{localStorage.setItem(key+'-effects',fx
 }
 $('sound').onclick=audioMenu;$('sound').textContent=musicOn?'♫':'♩̸'
 
+Object.assign(me,dress({...me,...pre}));if(typeof requestAnimationFrame!=="undefined")requestAnimationFrame(animateWorld);
 
 const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',randomCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>alphabet[x%32]).join(''),validCode=s=>/^[A-HJ-NP-Z2-9]{12}$/.test(s),pretty=s=>s.match(/.{4}/g).join('-')
 const enc=new TextEncoder(),dec=new TextDecoder()
@@ -532,7 +872,7 @@ if(index+n>buffer.length)return
 let type=buffer[0]>>4,p=buffer.slice(index,index+n);buffer=buffer.slice(index+n)
 if(type===2){if(p[1])return ws.close();ws.send(packet(130,[0,1,...mqttText(topic),0]))}
 if(type===9){if(p[2]!==0)return ws.close();ready=true;backoff=2000;online(true)}
-if(type===3&&p.length<30000){let start=2+p[0]*256+p[1];if(dec.decode(p.slice(2,start))===topic)receive(p.slice(start))}
+if(type===3&&p.length<47000){let start=2+p[0]*256+p[1];if(dec.decode(p.slice(2,start))===topic)receive(p.slice(start))}
 }
 }
 ws.onclose=()=>{clearTimeout(probe);if(ready){ready=false;online(false)}if(!stopped){timer=setTimeout(connect,backoff);backoff=Math.min(30000,backoff*2)}}
@@ -543,99 +883,120 @@ let ping=setInterval(()=>{if(ready&&socket.readyState===1){if(Date.now()-last>55
 return {send(bytes){if(ready&&socket.readyState===1&&socket.bufferedAmount<90000)socket.send(packet(48,[...mqttText(topic),...bytes]))},stop(){stopped=true;clearInterval(ping);clearTimeout(timer);clearTimeout(probe);socket?.close()}}
 }
 function resetPlayer(){historyBack=[];future=[];drag=null;chosen='';$('cursors').innerHTML='';setZoom(1)}
-async function connectRoom(code,host){
-if(!validCode(code))return
-if(!crypto.subtle){$('explain').textContent='请在 HTTPS 网页或系统浏览器中打开游戏。';return}
-let id=uid()
-let s=session={code,host,ready:false,members:{},message:'正在连接…',stop(){},move(){},command(){return false},publish(){}}
-persist();resetPlayer();render();lobby()
-let digest=async p=>new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode('nook-v3/'+p+'/'+code)))
-let topic='nook-v3/'+Array.from(await digest('room'),v=>v.toString(16).padStart(2,'0')).join('')
-let secret=await crypto.subtle.importKey('raw',await digest('message'),'AES-GCM',false,['encrypt','decrypt'])
-if(s!==session)return
-let links=[],online=0,channel,seq=0,seen=new Set(),pending=[],version=0,known=-1,lastHost=0,owner='',lastPointer=0,begin=Date.now(),stopped=false,serial=Promise.resolve(),output=Promise.resolve()
-function send(t,extra={}){
-let body=enc.encode(JSON.stringify({t,id,host,loc,...me,n:++seq,...extra}))
-output=output.then(async()=>{
-let iv=crypto.getRandomValues(new Uint8Array(12)),cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},secret,body)
-if(stopped)return
-let payload=new Uint8Array([...iv,...new Uint8Array(cipher)])
-channel?.postMessage(payload);links.forEach(l=>l.send(payload))
-}).catch(()=>{})
-}
-function update(){
-if(stopped)return
-let before=s.ready,now=Date.now()
-for(let [k,m] of Object.entries(s.members))if(now-m.time>22000)delete s.members[k]
-s.ready=host?online>0||Object.keys(s.members).length>0:now-lastHost<22000
-s.message=online>0?(now-begin>9800?'未找到房主，请核对房间码并确认房主在线':'等待房主回应…'):now-begin>9000?'网络连接中断，正在重试…':'正在连接…'
-if(s.ready&&!before&&!host){if($('live'))$('modal').close();toast('已加入小屋，可以一起布置啦')}
-if(!s.ready&&before&&!host)toast('房主暂时离线，正在重连')
-showStatus()
-}
 
-const sent=new Map()
-function snapshot(ack='',why=''){send('sync',{d:home,v:++version,ack,why,time:Date.now()})}
-function submit(){if(pending.length){let p=pending[0];p.time=Date.now();send('change',{cmd:p.cmd,token:p.token})}}
-function handle(a){
-if(!a||a.id===id||typeof a.id!=='string'||!/^[a-f0-9]{16}$/.test(a.id)||typeof a.name!=='string'||!Number.isSafeInteger(a.n)||!int(a.loc,0,4)||!int(a.x,-240,240)||!int(a.y,-240,240)||!int(a.hair,0,3)||!int(a.color,0,5)||session!==s)return
-let tag=a.id+'-'+a.n
-if(seen.has(tag))return;seen.add(tag);if(seen.size>1200)seen.delete(seen.values().next().value)
-if(a.t==='bye'){delete s.members[a.id];if(a.id===owner)lastHost=0;update();people();return}
-if(a.host&&host)return
+const apiURL='https://dbyhdkemmozfnmtgjoij.supabase.co/rest/v1/rpc/cloud_room_v4',publicKey='sb_publishable_8WwbUj2amHXkSRc-uLOCTw_HFXyPPcJ'
+async function connectRoom(code,create){
+if(!validCode(code)||session)return
+if(!crypto.subtle){toast('请在 HTTPS 网页或系统浏览器中打开游戏');return}
+persist()
+let id=uid(),s=session={code,ready:false,members:{},message:create?'正在创建…':'正在进入…',stop(){},move(){},command(){return false},count:0},base=JSON.parse(JSON.stringify(home)),pending=[],v=0,seq=0
+resetPlayer();render();lobby()
+let digest=async p=>new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode('cloud-room-4/'+p+'/'+code)))
+let hex=a=>Array.from(a,n=>n.toString(16).padStart(2,'0')).join('')
+let r=hex(await digest('storage')),topic='nook-v4/'+hex(await digest('live')),secret=await crypto.subtle.importKey('raw',await digest('game'),'AES-GCM',false,['encrypt','decrypt'])
+if(session!==s)return
+async function seal(obj){
+let iv=crypto.getRandomValues(new Uint8Array(12)),cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},secret,enc.encode(JSON.stringify(obj)))
+return btoa(String.fromCharCode(...iv,...new Uint8Array(cipher)))
+}
+async function open(txt){
+let b=Uint8Array.from(atob(txt),c=>c.charCodeAt(0))
+return JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},secret,b.slice(12))))
+}
+let busy=false,stopped=false,dirty=false,timer,pulse,channel,links=[],attempt=uid(),lastPing=0,failures=0
+function badge(t='move'){return {id,n:++seq,t,v,loc,...me}}
+function api(a,b='',token='',payload='',keepalive=false){
+return fetch(apiURL,{method:'POST',headers:{apikey:publicKey,'Content-Type':'application/json'},body:JSON.stringify({r,p:id,a,b,v,token,payload}),keepalive,signal:AbortSignal.timeout(12000)}).then(res=>{if(!res.ok)throw Error('http'+res.status);return res.json()})
+}
+function schedule(delay=0){
+if(session!==s||stopped)return
+if(busy){dirty=true;return}
+clearTimeout(timer);timer=setTimeout(sync,delay)
+}
+function refresh(){
+let t=Date.now()
+for(let [k,m] of Object.entries(s.members))if(t-m.time>22000)delete s.members[k]
+navCounts();people();showStatus()
+}
+async function receive(str){
+try{
+let a=await open(str)
+if(stopped||session!==s||!a||a.id===id||typeof a.id!=='string'||!/^[a-f0-9]{16}$/.test(a.id)||typeof a.name!=='string'||!Number.isSafeInteger(a.n)||!int(a.loc,0,4)||!int(a.x,-360,360)||!int(a.y,-360,360))return
+if(a.t==='bye'){delete s.members[a.id];refresh();return}
 if(!s.members[a.id]&&Object.keys(s.members).length>=24)return
-let m=s.members[a.id]??={},newPeer=!m.time
-if(!m.n||a.n>m.n)Object.assign(m,{name:clean(a.name),loc:a.loc,x:a.x,y:a.y,hair:a.hair,color:a.color,n:a.n,time:Date.now()})
-if(newPeer&&a.t==='hello')send('here')
-if(host){
-if(a.t==='hello')snapshot()
-if(a.t==='change'&&typeof a.token==='string'&&/^[a-f0-9]{16}$/.test(a.token)){
-if(sent.has(a.token)){snapshot(a.token,sent.get(a.token));return}
-let why=act(home,a.cmd)
-sent.set(a.token,why);if(sent.size>1600)sent.delete(sent.keys().next().value)
-if(!why){persist();render()}
-snapshot(a.token,why)
+let m=s.members[a.id]??={},fresh=!m.time
+if(m.n>=a.n)return
+Object.assign(m,{name:clean(a.name),loc:a.loc,x:a.x,y:a.y,...dress(a),n:a.n,time:Date.now()})
+if(fresh&&s.ready)signal()
+if(a.v>v)schedule(60)
+refresh()
+}catch{}
 }
-}else if(a.host&&a.t==='sync'&&validRoom(a.d)&&Number.isSafeInteger(a.v)&&stamp(a.time)){
-if(owner&&a.id!==owner)return
-let first=!owner
-owner=a.id;lastHost=Date.now()
-let done=pending[0]&&a.ack===pending[0].token
-if(done){let prev=pending.shift();if(a.why){pending=[];toast(String(a.why).slice(0,45))}else{if(prev.note)toast(prev.note);submit()}}
-if(a.v>known||done){
-if(a.v>known){known=a.v;s.base=a.d;delta=a.time-lastHost}
-home=JSON.parse(JSON.stringify(s.base))
-for(let p of pending)act(home,p.cmd,now())
-if(first){loc=a.loc;data=home.rooms[loc]||{};me.x=loc>2?-169:a.x>100?-140:160;me.y=loc>2?-55:70;score();tab=loc<3&&(data.wall<0||data.floor<0)?5:0;catalog();send('here')}
-render()
+async function signal(t='move'){
+if(!s.ready||stopped)return
+let info=await seal(badge(t))
+if(stopped)return
+channel?.postMessage(info);links.forEach(l=>l.send(enc.encode(info)))
 }
-}
-update();people();navCounts()
-}
-s.publish=()=>snapshot()
-s.command=(cmd,note)=>{
-if(pending.length>35){toast('网络繁忙，请稍候');return false}
-let why=act(home,cmd,now())
-if(why){toast(why);render();return false}
-pending.push({cmd,note,token:uid()});if(pending.length===1)submit();render();return true
-}
-s.move=()=>send('here')
-function receive(payload){
-if(stopped||payload.length<29||payload.length>28000)return
-serial=serial.then(async()=>{
-let plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:payload.slice(0,12)},secret,payload.slice(12))
-if(!stopped)handle(JSON.parse(dec.decode(plain)))
-}).catch(()=>{})
-}
-function hello(){if(host)snapshot();else send(s.ready?'here':'hello')}
+function live(){
 try{channel=new BroadcastChannel(topic);channel.onmessage=e=>receive(e.data)}catch{}
-links=['wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081/mqtt'].map(url=>transport(url,topic,receive,on=>{online+=on?1:-1;update();if(on)hello()}))
-hello()
-let heart=setInterval(hello,4500),tick=setInterval(()=>{update();navCounts();people();if(s.ready&&pending.length&&Date.now()-pending[0].time>3500)submit()},900)
-s.stop=()=>{send('bye');clearInterval(heart);clearInterval(tick);output.finally(()=>{stopped=true;links.forEach(l=>l.stop());channel?.close()})}
+links=['wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081/mqtt'].map(url=>transport(url,topic,msg=>{if(msg.length<1800)receive(dec.decode(msg))},on=>{if(on)signal()}))
+signal();pulse=setInterval(()=>{refresh();signal()},6500)
 }
-function leave(){
-let old=session;session=null;old?.stop();if(old&&!old.host)home=getHome()
+function replay(){
+home=JSON.parse(JSON.stringify(base))
+pending=pending.filter(p=>{let why=act(home,p.cmd,p.time);if(why){toast(why);return false}return true})
+s.count=pending.length;render()
+}
+async function sync(){
+if(stopped||session!==s||busy)return
+busy=true;dirty=false;let delay=document.hidden?12000:4400
+try{
+let first=!v,item=pending[0],action=first&&create?'new':item?'save':'read',snap=JSON.parse(JSON.stringify(base))
+if(item){let why=act(snap,item.cmd,item.time);if(why){pending.shift();replay();toast(why);dirty=true;return}}
+let b=await seal(badge()),payload=action==='read'?'':await seal({d:snap,loc})
+let result=await api(action,b,item?.token||attempt,payload)
+if(stopped||session!==s)return
+if(result.error){s.ready=false;s.message=result.error==='missing'?'房间不存在，请核对新版房间码':'房间码已占用，请重新创建';showStatus();stopped=true;return}
+if(!Number.isSafeInteger(result.v)||result.v<1||!stamp(result.time))throw Error('format')
+let incoming=result.state?await open(result.state):null
+if(result.v!==v&&(!incoming||!validRoom(incoming.d)))throw Error('format')
+delta=result.time-Date.now()
+if(incoming){base=incoming.d;v=result.v}
+let done=item&&result.ok
+if(done)pending.shift()
+s.ready=true;failures=0;s.message='已连接'
+if(first){
+try{localStorage.setItem(key+'-last',code)}catch{}
+home=JSON.parse(JSON.stringify(base));visit(int(incoming.loc,0,4)?incoming.loc:0)
+live();if(create)lobby();else toast('已进入共享小屋')
+}else if(incoming||done){replay();if(done){signal();if(item.note)toast(item.note)}}
+for(let msg of result.peers||[])receive(msg)
+refresh()
+if(pending.length)dirty=true
+}catch(e){
+if(session!==s||stopped)return
+failures++;s.ready=false;s.message=e.message==='format'?'共享存档异常，请重新进入':'网络未连通，正在重试…'
+if(failures===1)toast(pending.length?'仍有更改未保存，正在重试':'暂时无法连接共享小屋')
+showStatus();delay=Math.min(18000,2300*failures);dirty=false
+}finally{busy=false;if(!stopped)schedule(dirty?25:delay)}
+}
+s.move=()=>{if(s.ready){signal();if(Date.now()-lastPing>750){lastPing=Date.now();schedule(120)}}}
+s.command=(cmd,note)=>{
+if(pending.length>=30){toast('正在保存，请稍等');return false}
+let time=now(),why=act(home,cmd,time)
+if(why){toast(why);render();return false}
+pending.push({cmd,note,time,token:uid()});s.count=pending.length;render();schedule(5);return true
+}
+s.stop=()=>{clearInterval(pulse);clearTimeout(timer);if(v){api('bye','','','',true).catch(()=>{});signal('bye').finally(()=>{stopped=true;links.forEach(l=>l.stop());channel?.close()})}else stopped=true}
+s.retry=()=>schedule()
+await sync()
+}
+window.addEventListener('online',()=>session?.retry?.())
+window.addEventListener('beforeunload',e=>{if(session?.count){e.preventDefault();e.returnValue=''}})
+function leave(force=false){
+if(session?.count&&force!==true){modal('更改尚未保存',`<p>还有 ${session.count} 项更改正在同步。等保存完成后再离开，或放弃尚未传到线上的操作。</p><button id="keep" class="pill primary">继续等待</button><button id="discard" class="pill">仍要离开</button>`);$('keep').onclick=()=>lobby();$('discard').onclick=()=>leave(true);return}
+let old=session;session=null;old?.stop();home=getHome()
 delta=0;visit(0);if(location.hash)history.replaceState(null,'',location.href.split('#')[0])
 }
 async function copyText(text){
@@ -644,12 +1005,14 @@ try{await navigator.clipboard.writeText(text);$('explain').textContent='已复�
 function lobby(code=''){
 if(session){
 let s=session
-modal(s.host?'邀请朋友':'一起布置',`<div id="live"></div><div id="players"></div><hr><p>房间码</p><div id="copybox">${pretty(s.code)}<button id="codecopy">复制</button></div><button class="primary pill" id="linkcopy">复制邀请链接</button><small id="explain">持有房间码的朋友可以布置房间、种菜及取用仓库。${s.host?'请保持此页面打开，关闭后本次联机结束。':'离开后将回到自己的小屋。'}</small><hr><button class="pill" id="exit">${s.host?'结束联机':'离开房间'}</button>`)
+modal('共享小屋',`<div id="live"></div><div id="players"></div><hr><p>房间码</p><div id="copybox">${pretty(s.code)}<button id="codecopy">复制</button></div><button class="primary pill" id="linkcopy">复制邀请链接</button><small id="explain">持有房间码的朋友可以布置房间、种菜及取用仓库。所有人都离开后，凭码仍可回来。离开后将回到自己的单人小屋。</small><hr><button class="pill" id="exit">离开房间</button>`)
 $('codecopy').onclick=()=>copyText(pretty(s.code))
 $('linkcopy').onclick=()=>copyText(location.href.split('#')[0]+'#'+s.code)
 $('exit').onclick=leave;showStatus();return
 }
-modal('一起玩',`${code?'':`<p>邀请朋友来布置我的小屋</p><button class="pill primary" id="create">创建联机房间</button><hr>`}<p>加入朋友的小屋</p><form id="join"><input id="joincode" required autocomplete="off" aria-label="房间码" maxlength="18" placeholder="输入 12 位房间码" value="${code?pretty(code):''}"><button class="pill ${code?'primary':''}">加入房间</button></form><small id="explain">联机使用公共中继转发加密的游戏数据，无需注册。进度保存在房主的浏览器中，房主需保持在线。</small>`)
+let last='';try{last=localStorage.getItem(key+'-last')||''}catch{}
+modal('一起玩',`${code?'':`<p>复制当前小屋到线上，和朋友随时回来布置。单人存档独立保留。</p><button class="pill primary" id="create">创建联机房间</button><hr>${validCode(last)?'<button class="pill" id="recent">回到上次的小屋 · '+pretty(last)+'</button>':''}`}<p>加入朋友的小屋</p><form id="join"><input id="joincode" required autocomplete="off" aria-label="房间码" maxlength="18" placeholder="输入 12 位房间码" value="${code?pretty(code):''}"><button class="pill ${code?'primary':''}">加入房间</button></form><small id="explain">无需登录。共享小屋加密保存在云端，任何持码者都可以进入并修改，请妥善保管房间码。</small>`)
+if($('recent'))$('recent').onclick=()=>connectRoom(last,false)
 if($('create'))$('create').onclick=()=>connectRoom(randomCode(),true)
 $('join').onsubmit=e=>{e.preventDefault();let c=$('joincode').value.toUpperCase().replace(/[\s-]/g,'');if(!validCode(c)){$('explain').textContent='请检查房间码，应为 12 位字母和数字，不含 I、O、0、1。';return}connectRoom(c,false)}
 }
